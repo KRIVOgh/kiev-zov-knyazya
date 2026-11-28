@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Киев: Зов князя — замковая оборона на Godot | Ярмарка профессий 2026</title>
+<meta name="description" content="Киев: Зов князя — пиксельная замковая оборона с RTS-командованием отрядами на Godot 4.7. Генералы-тактики, процедурный мир, осада и экономика. Бесплатно."/>
+    <meta property="og:title" content="Киев: Зов князя — пиксельная оборона на Godot"/>
+    <meta property="og:description" content="Командуй отрядами, держи стены, спаси Киев. Бесплатно."/>
+    <meta property="og:image" content="assets/img/screenshots/preview_map.png"/>
+    <meta property="og:type" content="website"/>
+    <meta name="theme-color" content="#0f0c07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='1' y='6' width='5' height='17' fill='%23f2c14e'/%3E%3Crect x='18' y='6' width='5' height='17' fill='%23f2c14e'/%3E%3Crect x='3' y='10' width='18' height='13' fill='%23f2c14e'/%3E%3Crect x='10' y='14' width='4' height='9' fill='%23241808'/%3E%3Crect x='1' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3Crect x='18' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3Crect x='21' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#hero">ПЕРЕЙТИ К СОДЕРЖИМОМУ →</a>
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<!-- ==================== НАВИГАЦИЯ ==================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#hero">
+      <svg class="brand-logo" viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="17" fill="#f2c14e"/><rect x="18" y="6" width="5" height="17" fill="#f2c14e"/><rect x="3" y="10" width="18" height="13" fill="#f2c14e"/><rect x="10" y="14" width="4" height="9" fill="#241808"/><rect x="1" y="4" width="2" height="2" fill="#f2c14e"/><rect x="4" y="4" width="2" height="2" fill="#f2c14e"/><rect x="18" y="4" width="2" height="2" fill="#f2c14e"/><rect x="21" y="4" width="2" height="2" fill="#f2c14e"/></svg>
+      <span class="brand-name">КИЕВ: ЗОВ КНЯЗЯ</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">О проекте</a></li>
+      <li><a href="#analogs">Аналоги</a></li>
+      <li><a href="#features">Функционал</a></li>
+      <li><a href="#stages">Этапы</a></li>
+      <li><a href="#team">Команда</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <span class="nav-badge">ЯРМАРКА 2026</span>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-badge">ПРОЕКТ · EXPOTECH JUNIOR · ЯРМАРКА ПРОФЕССИЙ 2026</span>
+      <h1>КИЕВ<small>ЗОВ КНЯЗЯ</small></h1>
+      <p class="hero-sub pix">КОМАНДУЙ ОТРЯДАМИ. ДЕРЖИ СТЕНЫ. СПАСИ КИЕВ.</p>
+      <p class="hero-desc">
+        Пиксельная замковая оборона с RTS-командованием на Godot 4.7 в сеттинге Древней Руси:
+        здесь нет башен-турелей — есть живые отряды. Выделяй солдат мышью, ставь их в строи —
+        клин, кольцо, ромб, стену щитов — и защищай замок князя от волн врагов под
+        командованием генералов с историческими тактиками.
+      </p>
+      <div class="tag-row">
+        <span class="tag">не башни — живые отряды</span>
+        <span class="tag">процедурный мир</span>
+        <span class="tag">генералы-тактики</span>
+        <span class="tag">пиксель-арт</span>
+        <span class="tag">бесплатно</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#artifacts">Смотреть игру</a>
+        <a class="btn btn-ghost" href="#about">О проекте</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>15</b><span>типов юнитов</span></div>
+        <div class="stat"><b>7</b><span>тактик ИИ</span></div>
+        <div class="stat"><b>10</b><span>волн до победы</span></div>
+        <div class="stat"><b>~7 400</b><span>строк кода</span></div>
+      </div>
+    </div>
+
+    <!-- Пиксельная сцена из настоящих спрайтов игры -->
+    <div class="hero-scene" role="img" aria-label="Пиксельная сцена из игры: отряд защитников в ряд у стен замка, за полем течёт река, растут деревья">
+      <!-- река -->
+      <div class="river"></div>
+
+      <!-- деревья -->
+      <img class="sp sp-tree" src="assets/img/world/tree_oak.png" alt="" style="top:112px;left:6%">
+      <img class="sp sp-tree" src="assets/img/world/tree_oak.png" alt="" style="top:126px;right:5%">
+      <img class="sp sp-tree" src="assets/img/world/tree_oak.png" alt="" style="top:104px;left:44%;width:112px">
+
+      <!-- защитники в ряд на стене -->
+      <img class="sp sp-inf bob" src="assets/img/characters/u_militia.png" alt="" style="bottom:calc(var(--wall-h) - 6px);left:18%;animation-delay:.1s">
+      <img class="sp sp-inf bob" src="assets/img/characters/u_spearman.png" alt="" style="bottom:calc(var(--wall-h) - 6px);left:30%;animation-delay:.35s">
+      <img class="sp sp-inf bob" src="assets/img/characters/u_swordsman.png" alt="" style="bottom:calc(var(--wall-h) - 6px);left:42%;animation-delay:.55s">
+      <img class="sp sp-inf bob" src="assets/img/characters/u_archer.png" alt="" style="bottom:calc(var(--wall-h) - 6px);left:54%;animation-delay:.75s">
+      <img class="sp sp-inf bob" src="assets/img/characters/u_crossbowman.png" alt="" style="bottom:calc(var(--wall-h) - 6px);left:66%;animation-delay:.95s">
+
+      <!-- замок: стена и ворота -->
+      <div class="wall"></div>
+      <img class="sp sp-gate" src="assets/img/world/gate.png" alt="" style="bottom:0;left:38%">
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 01 О ПРОЕКТЕ ==================== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">01</span><h2>О проекте</h2></div>
+      <p class="section-sub">Что такое «Киев: Зов князя» и почему это не «ещё один tower defense».</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          <b>«Киев: Зов князя»</b> — пиксельная замковая оборона с RTS-командованием отрядами
+          на движке Godot 4.7 в сеттинге Древней Руси. Игрок не ставит башни: он выделяет
+          мышью живых солдат, строит их в фигуры — клин, кольцо, ромб, стену щитов —
+          и отдаёт приказы: держать позицию, подняться на стены, перехватить вражеский обоз.
+        </p>
+        <p>
+          Один большой замок князя стоит в центре процедурно сгенерированной карты: кольцо стен
+          17×13, донжон, восемь башен, ворота на юге. Враг атакует волнами под командованием
+          генералов с именами и историческими тактиками. Убьёшь знаменосца — войско бьёт врассыпную.
+        </p>
+        <p>
+          Экономика живая: гарнизон ест во время осады, и голод ослабляет бойцов; обозы с
+          продовольствием нужно охранять — враг их перехватывает. Между волнами собирается
+          военный совет: улучшения, наём колонн подкрепления, закупка припасов.
+          Победа — выдержать 10 волн (в меню: 5 / 7 / 10 / без лимита).
+        </p>
+      </div>
+      <div class="idea-card reveal">
+        <h3>Почему не башни?</h3>
+        <p>
+          Классический tower defense — это расставил турели и смотри. Нам хотелось, чтобы каждый
+          бой решался руками: поднял щиты — отряд держит стрелы; встретил конницу копьями —
+          урон ×2.5; срубил знамя — враг обратился в бегство. Так и родился гибрид обороны
+          княжьего замка и RTS: оборона, которой командуешь сам.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 ПРОБЛЕМАТИКА ==================== -->
+<section class="section" id="problems">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">02</span><h2>Проблематика</h2></div>
+      <p class="section-sub">Три проблемы, которые решает наш проект.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/world/tower.png" alt=""></div>
+        <h3>Башни приелись</h3>
+        <p>В классическом tower defense игрок расставляет турели и наблюдает. Мы заменяем башни живыми отрядами с приказами и строями — оборона становится тактикой, а не головоломкой с турелями.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/e_spearman.png" alt=""></div>
+        <h3>Шаблонный ИИ врага</h3>
+        <p>В большинстве игр волны идут по одной дорожке по одному сценарию. Наш ИИ-директор ведёт атаку через генералов с разными тактиками и подстраивается под состав армии игрока: много конницы — враг нанимает копейщиков.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_militia.png" alt=""></div>
+        <h3>Высокий порог входа в геймдев</h3>
+        <p>Начинающим нужны понятные примеры больших систем. Наш проект показывает, как школьники строят процедурную генерацию, ИИ и экономику на свободном движке — и всё это работает.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 АКТУАЛЬНОСТЬ ==================== -->
+<section class="section" id="relevance">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">03</span><h2>Актуальность</h2></div>
+      <p class="section-sub">Почему «Киев: Зов князя» нужен именно сейчас.</p>
+    </div>
+    <div class="relevance-list">
+      <div class="rel-item reveal">
+        <div class="rel-num">1</div>
+        <div>
+          <h3>Свободный движок и слабые компьютеры</h3>
+          <p>Godot 4 — свободный движок с лицензией MIT: школам не нужны лицензионные платежи. Игра специально идёт на слабых ПК: рендер GL Compatibility, атласы, упрощённые LOD-спрайты юнитов.</p>
+        </div>
+      </div>
+      <div class="rel-item reveal">
+        <div class="rel-num">2</div>
+        <div>
+          <h3>Гибрид обороны и RTS — в тренде инди</h3>
+          <p>They Are Billions, Thronefall и другие гибриды обороны популярны, но примеров такого жанра, сделанных школьниками, почти нет. Мы делаем свой — и делимся тем, как он устроен внутри.</p>
+        </div>
+      </div>
+      <div class="rel-item reveal">
+        <div class="rel-num">3</div>
+        <div>
+          <h3>Живая история в механике</h3>
+          <p>Генералы применяют реальные приёмы средневековых осад: эскаладу, сапу (подкоп), ложное отступление, блокаду. Игра превращает военную историю в интерактивный урок.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 АНАЛОГИ ==================== -->
+<section class="section" id="analogs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">04</span><h2>Аналоги и прототипы</h2></div>
+      <p class="section-sub">Сравниваем с известными оборонами и гибридами стратегий.</p>
+    </div>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Критерий</th>
+            <th>Kingdom Rush</th>
+            <th>They Are Billions</th>
+            <th>Thronefall</th>
+            <th class="win">КИЕВ (наш)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Цена</td>
+            <td>199–399 ₽</td>
+            <td>1 099–1 299 ₽</td>
+            <td>~499 ₽</td>
+            <td class="win"><b>0 ₽</b></td>
+          </tr>
+          <tr>
+            <td>Командование отрядами в бою</td>
+            <td>нет (авто-башни)</td>
+            <td>нет (солдаты сами)</td>
+            <td>нет (авто-бой)</td>
+            <td class="win"><b>да: строи и приказы</b></td>
+          </tr>
+          <tr>
+            <td>ИИ с тактиками и адаптацией</td>
+            <td>шаблонные волны</td>
+            <td>наплывы по тропам</td>
+            <td>простые волны</td>
+            <td class="win"><b>генералы + контр-адаптация</b></td>
+          </tr>
+          <tr>
+            <td>Процедурная карта</td>
+            <td>нет</td>
+            <td>фиксированные уровни</td>
+            <td>фиксированные уровни</td>
+            <td class="win"><b>да: 8 подсистем генерации</b></td>
+          </tr>
+          <tr>
+            <td>Штурм замка: стены, ворота, залезание на стены</td>
+            <td>нет</td>
+            <td>частично</td>
+            <td>частично</td>
+            <td class="win"><b>да</b></td>
+          </tr>
+          <tr>
+            <td>Русский язык</td>
+            <td>частично</td>
+            <td>есть</td>
+            <td>есть</td>
+            <td class="win"><b>полностью</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="conclusion reveal">
+      <b>Вывод:</b> у гибридов обороны и RTS есть рынок, но нет бесплатных примеров, где игрок сам командует
+      отрядами, ИИ воюет тактиками исторических генералов, а мир генерируется процедурно.
+      Комбинация «командование + тактический ИИ + процедурный мир + 0 ₽» — наша ниша.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== 05 ФУНКЦИОНАЛ ==================== -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">05</span><h2>Функционал игры</h2></div>
+      <p class="section-sub">Что уже умеет «Киев: Зов князя» — всё ниже работает в текущей сборке.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_swordsman.png" alt=""></div>
+        <h3>RTS-командование отрядами</h3>
+        <p>Выделение кликом и рамкой, двойной клик — все того же типа. 8 строёв: шеренга, прямоугольник, квадрат, кольцо, ромб, треугольник, стена щитов и полое кольцо. 8 команд в HUD: держать позицию, поиск и уничтожение, держать дистанцию, плотный строй, растянуться, на стены, сойти со стен, ворота.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/world/gate.png" alt=""></div>
+        <h3>Замок и осада</h3>
+        <p>Кольцо стен 17×13, донжон, 8 башен, ворота на юге (G — открыть/закрыть). Вражья пехота лезет на стены через башни; гарнизон наверху бьёт на 30% дальше и получает блок 45%.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_spearman.png" alt=""></div>
+        <h3>15 типов юнитов</h3>
+        <p>От ополчения до тяжёлой конницы. Классы брони, пробитие, конный заряд, копья ×2.5 против конницы. Осадные машины врага: таран, катапульта и требушет бьют по прочности замка напрямую.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/e_militia.png" alt=""></div>
+        <h3>Генералы с тактиками</h3>
+        <p>12 имён (Мстислав Тёмный, Веларь Железный…), 7 тактик: эскалада, «черепаха», блокада, подкоп, ложное отступление… Убей знаменосца — войско бьёт врассыпную. ИИ нанимает контр-юниты под состав твоей армии.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_cart.png" alt=""></div>
+        <h3>Экономика и голод</h3>
+        <p>Золото, еда, население. Гарнизон ест во время осады: кончилась еда — войско на 15% слабее. Обозы с продовольствием враг перехватывает. Между волнами — военный совет.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/world/tree_oak.png" alt=""></div>
+        <h3>Процедурный мир</h3>
+        <p>Карты трёх размеров: реки, леса, города с русскими именами, дороги с мостами. Враг атакует с 1–3 сторон. Генерация детерминирована по seed — мир точно восстанавливается из сейва.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 subblock">
+      <div class="reveal">
+        <h3>Наём колонн подкрепления</h3>
+        <div class="table-scroll">
+          <table class="small">
+            <thead><tr><th>Отряд</th><th>Размер</th><th>Цена/бойца</th></tr></thead>
+            <tbody>
+              <tr><td>Пехота со щитом</td><td>8–14</td><td>8 ◈</td></tr>
+              <tr><td>Лучники</td><td>6–12</td><td>12 ◈</td></tr>
+              <tr><td>Копейщики</td><td>6–10</td><td>14 ◈</td></tr>
+              <tr><td>Мечники</td><td>5–9</td><td>16 ◈</td></tr>
+              <tr><td>Арбалетчики</td><td>4–8</td><td>18 ◈</td></tr>
+              <tr><td>Лёгкая конница</td><td>3–6</td><td>26 ◈</td></tr>
+              <tr><td>Тяжёлая конница</td><td>2–4</td><td>42 ◈</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Колонна марширует 24–44 секунды с южной дороги; имена колонн не повторяются — от «Колонны Оукхолла» до «соседнего поместья».</p>
+      </div>
+      <div class="reveal">
+        <h3>Улучшения военного совета</h3>
+        <div class="table-scroll">
+          <table class="small">
+            <thead><tr><th>Улучшение</th><th>Уровни</th><th>Цена</th><th>Эффект</th></tr></thead>
+            <tbody>
+              <tr><td>Кладка стен</td><td>3</td><td>60/100/160</td><td>+20% прочности замка</td></tr>
+              <tr><td>Щиты гарнизона</td><td>3</td><td>50/90/140</td><td>+3% блока бойцам</td></tr>
+              <tr><td>Стрельба</td><td>3</td><td>55/95/150</td><td>+10% урона стрелков</td></tr>
+              <tr><td>Кузница</td><td>2</td><td>80/140</td><td>+5% урона всему войску</td></tr>
+              <tr><td>Боевой дух</td><td>2</td><td>70/120</td><td>+8% скорости атаки</td></tr>
+              <tr><td>Амбар</td><td>2</td><td>40/70</td><td>+30 еды после волны</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Плюс стакующиеся припасы: стрелы (+8% урона стрелков за штуку), оружие (+5% всему войску), броня (+3% блока).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 06 ЭТАПЫ ==================== -->
+<section class="section" id="stages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">06</span><h2>Этапы работы</h2></div>
+      <p class="section-sub">Четыре этапа уже позади — идёт полировка перед релизом.</p>
+    </div>
+    <div class="timeline">
+      <div class="stage reveal">
+        <span class="when">✓ Готово · ядро</span>
+        <h3>1. Прототип и архитектура</h3>
+        <p>Бой юнитов, HUD и меню. Принципы, которые держим до сих пор: весь UI строится кодом, одна пиксельная тема на всё, детерминизм по seed — без случайности, которую нельзя сохранить.</p>
+      </div>
+      <div class="stage reveal">
+        <span class="when">✓ Готово · армия</span>
+        <h3>2. Замок и юниты</h3>
+        <p>Кольцо стен 17×13 с башнями и воротами, 15 типов юнитов, классы брони, модель урона с блоком и пробитием, конный заряд, копья против конницы.</p>
+      </div>
+      <div class="stage reveal">
+        <span class="when">✓ Готово · противник</span>
+        <h3>3. ИИ врага и процедурный мир</h3>
+        <p>ИИ-директор с бюджетами волн, 12 генералов и 7 тактик, контр-адаптация под армию игрока. Мир: 8 подсистем генерации (рельеф, реки, замки, города, леса, дороги, декор, валидатор).</p>
+      </div>
+      <div class="stage reveal">
+        <span class="when">✓ Готово · глубина</span>
+        <h3>4. Экономика, совет и сейвы</h3>
+        <p>Еда и голод, обозы с перехватами, военный совет (улучшения, наём колонн, припасы), сохранения в 3 слота со всем состоянием партии.</p>
+      </div>
+      <div class="stage current reveal">
+        <span class="when">⏳ Сейчас · релиз</span>
+        <h3>5. Полировка и публикация</h3>
+        <p>Спрайты юнитов v2, настройки управления, финальный баланс четырёх сложностей, трейлер и публикация на GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 07 ЦЕЛЬ И ЗАДАЧИ ==================== -->
+<section class="section" id="goal">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">07</span><h2>Цель и задачи</h2></div>
+      <p class="section-sub">Игра уже играбельна — теперь доводим до релиза.</p>
+    </div>
+    <div class="goal-box reveal">
+      <p class="role pix">ЦЕЛЬ</p>
+      <p>
+        К 15 февраля 2027 года довести «Киев: Зов князя» до публичной версии 1.0:
+        релизная сборка Windows, трейлер, страница игры и исходников в открытом доступе —
+        и презентация на Ярмарке профессий.
+      </p>
+    </div>
+    <ol class="tasks">
+      <li class="reveal"><p><b>Дорисовать спрайты v2</b> — прижатие щитов в строю, больше кадров анимации, отдельные спрайты знамени и чемпиона.</p></li>
+      <li class="reveal"><p><b>Доделать правила баланса</b> — укрытие за стеной, игнор брони осадными машинами, урон подкопа из данных.</p></li>
+      <li class="reveal"><p><b>Вынести управление в настройки</b> — переназначение клавиш игроком вместо захардкоженных.</p></li>
+      <li class="reveal"><p><b>Отбалансировать 4 сложности</b> — от обучающей (0.75) до экстремальной (1.75), плейтесты с игроками студии.</p></li>
+      <li class="reveal"><p><b>Собрать релиз</b> — сборка Windows, трейлер и публикация исходников на GitHub.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== 08 ЦА И СТЕЙКХОЛДЕРЫ ==================== -->
+<section class="section" id="audience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">08</span><h2>Целевая аудитория и стейкхолдеры</h2></div>
+      <p class="section-sub">Кому наш проект полезен и кто в нём заинтересован.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_militia.png" alt=""></div>
+        <h3>Школьники 12–17 лет</h3>
+        <p>Любители стратегий и средневековья: бесплатная игра полностью на русском, без донатов и рекламы.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_archer.png" alt=""></div>
+        <h3>Педагоги и кружки</h3>
+        <p>Готовый кейс для уроков информатики: процедурная генерация, поиск пути BFS, конечные автоматы ИИ.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_crossbowman.png" alt=""></div>
+        <h3>Разработчики на Godot</h3>
+        <p>Живой пример архитектуры: подсистемы с запасным режимом, данные баланса в JSON, детерминизм по seed.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_cart.png" alt=""></div>
+        <h3>Родители</h3>
+        <p>Безопасный контент без встроенных покупок и рекламы — историческая стратегия, а не «донат-ловушка».</p>
+      </div>
+    </div>
+    <div class="chip-row reveal">
+      <span class="chip">Кванториум / студия — площадка и наставник</span>
+      <span class="chip">Жюри Ярмарки профессий</span>
+      <span class="chip">Сообщество Godot RU</span>
+      <span class="chip">GitHub: usmoni713/GameVector</span>
+      <span class="chip">Будущие участники студии — наследие проекта</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 09 ЭКОНОМИКА ==================== -->
+<section class="section" id="economy">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">09</span><h2>Экономика проекта</h2></div>
+      <p class="section-sub">Весь наш стек — свободное ПО. Инвестируем только время.</p>
+    </div>
+    <div class="table-scroll reveal">
+      <table style="min-width:560px">
+        <thead>
+          <tr><th>Ресурс</th><th>Назначение</th><th>Стоимость</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Godot 4.7</b></td><td>Игровой движок (лицензия MIT)</td><td>0 ₽</td></tr>
+          <tr><td><b>Python + собственный генератор pixel_kit</b></td><td>~13 000 кадров пиксель-арта (атласы тайлов, юнитов, строений)</td><td>0 ₽</td></tr>
+          <tr><td><b>Krita / GIMP</b></td><td>Правка спрайтов, фон меню</td><td>0 ₽</td></tr>
+          <tr><td><b>LMMS</b></td><td>Музыка и звуковые эффекты</td><td>0 ₽</td></tr>
+          <tr><td><b>VS Code / редактор Godot</b></td><td>Код и сцены</td><td>0 ₽</td></tr>
+          <tr><td><b>Компьютер</b></td><td>Домашний / школьный</td><td>0 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="eco-total reveal">
+      <b>Итого: 0 ₽</b>
+      <span>
+        Себестоимость программного обеспечения — ноль. Единственная инвестиция —
+        <b>сотни часов</b> командной работы: код, генерация арта, балансы, тесты и документация.
+      </span>
+    </div>
+    <div class="chip-row reveal">
+      <span class="chip">Godot 4.7.2 · GL Compatibility</span>
+      <span class="chip">GDScript · ~7 400 строк</span>
+      <span class="chip">2 JSON-баланса: юниты и генералы</span>
+      <span class="chip">~13 000 кадров пиксель-арта</span>
+      <span class="chip">1280×720 · пиксель-арт Nearest</span>
+      <span class="chip">Задел: Jolt Physics и C#</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 10 АРТЕФАКТЫ ==================== -->
+<section class="section" id="artifacts">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">10</span><h2>Артефакты проекта</h2></div>
+      <p class="section-sub">Настоящие скриншоты и спрайты прямо из проекта.</p>
+    </div>
+    <div class="art-grid">
+      <figure class="art-card reveal">
+        <img src="assets/img/screenshots/screenshot_game.png" alt="Скриншот игры: карта, замок и отряды">
+        <figcaption>Реальный скриншот: процедурная карта, замок и отряды</figcaption>
+      </figure>
+      <figure class="art-card reveal">
+        <div class="sprite-board">
+          <div class="sprite-cell"><img src="assets/img/characters/u_militia.png" alt=""><span>ОПОЛЧЕНЕЦ</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_spearman.png" alt=""><span>КОПЕЙЩИК</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_swordsman.png" alt=""><span>МЕЧНИК</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_archer.png" alt=""><span>ЛУЧНИК</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_crossbowman.png" alt=""><span>АРБАЛЕТЧИК</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_light_cav.png" alt=""><span>ЛЁГКАЯ КОННИЦА</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_heavy_cav.png" alt=""><span>ТЯЖЁЛАЯ КОННИЦА</span></div>
+          <div class="sprite-cell"><img src="assets/img/characters/u_cart.png" alt=""><span>ОБОЗ</span></div>
+        </div>
+        <figcaption>Спрайты юнитов v2 — защитники Киева</figcaption>
+      </figure>
+      <figure class="art-card reveal">
+        <img src="assets/img/screenshots/preview_map.png" alt="Превью процедурной карты с замком и войсками">
+        <figcaption>Осада из игры: замок, защитники, враги и осадные башни</figcaption>
+      </figure>
+    </div>
+    <div class="video-ph reveal">
+      <b>Видеопрезентация проекта — скоро</b>
+      Геймплей осады и рассказ команды добавим после записи трейлера.
+    </div>
+    <div class="links-row reveal">
+      <a class="link-chip" href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener">🐙 GITHUB — ИСХОДНЫЙ КОД</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 11 КОМАНДА ==================== -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">11</span><h2>Команда проекта</h2></div>
+      <p class="section-sub">Нас трое — у каждого своя часть общего дела.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card member reveal">
+        <div class="avatar"><img src="assets/img/characters/u_swordsman.png" alt="Спрайт мечника"></div>
+        <p class="role pix">РАЗРАБОТКА ИГРЫ</p>
+        <h3>Владимир Н.</h3>
+        <p>Собирает саму игру в Godot: сцены, замок и осада, бой отрядов, графика и интерфейс.</p>
+      </div>
+      <div class="card member reveal">
+        <div class="avatar"><img src="assets/img/characters/u_cart.png" alt="Спрайт обоза"></div>
+        <p class="role pix">ЛОГИКА ИГРЫ · ЭКОНОМИКА</p>
+        <h3>Кабир У.</h3>
+        <p>Пишет игровую логику: золото и еда, голод, обозы, военный совет и балансы волн.</p>
+      </div>
+      <div class="card member reveal">
+        <div class="avatar"><img src="assets/img/characters/u_archer.png" alt="Спрайт лучника"></div>
+        <p class="role pix">САЙТ · ТЕСТИРОВАНИЕ</p>
+        <h3>Данис М.</h3>
+        <p>Делает сайт-презентацию проекта и тестирует игру: проверяет сцены, бои и экономику, ищет ошибки.</p>
+      </div>
+    </div>
+    <p class="note reveal">Всего нас трое: игра, её логика и экономика, сайт и тестирование. Каждый ведёт свою часть общей работы.</p>
+  </div>
+</section>
+
+<!-- ==================== 12 ЗНАЧИМОСТЬ ==================== -->
+<section class="section" id="value">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">12</span><h2>Значимость для участников</h2></div>
+      <p class="section-sub">Чему мы научились, пока делали игру.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/world/gate.png" alt=""></div>
+        <h3>Большая архитектура</h3>
+        <p>~7 400 строк GDScript. Восемь подсистем генерации мира с запасным режимом: нет файла подсистемы — мир всё равно генерируется, игра не ломается.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_crossbowman.png" alt=""></div>
+        <h3>Математика баланса</h3>
+        <p>Цена юнита считается формулой из DPS и живучести, бюджеты волн — от сложности и выживших. Правил статы в JSON — экономика врага пересчитается сама.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/e_militia.png" alt=""></div>
+        <h3>ИИ как система</h3>
+        <p>Конечный автомат генерала: сбор → выдвижение → штурм → отступление → бегство. Плюс контр-адаптация: ИИ следит за составом армии игрока и нанимает контр-юниты.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/characters/u_heavy_cav.png" alt=""></div>
+        <h3>Портфолио</h3>
+        <p>Полноценная играбельная игра — сильная заявка на «НТО Junior», «Большие вызовы» и основа личного портфолио в геймдеве.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico"><img src="assets/img/world/tree_oak.png" alt=""></div>
+        <h3>Наследие для студии</h3>
+        <p>Архитектура с отказоустойчивыми подсистемами и детерминированной генерацией — база для следующих групп студии и готовый кейс для занятий.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== ФУТЕР ==================== -->
+<footer id="contacts">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>О ПРОЕКТЕ</h3>
+        <p>«Киев: Зов князя» — пиксельная замковая оборона с RTS-командованием отрядами на Godot Engine
+        в сеттинге Древней Руси. Командный проект для Ярмарки профессий 2026.</p>
+      </div>
+      <div>
+        <h3>КОНТАКТЫ</h3>
+        <p>Контакты команды и наставника — в заявке проекта и на стенде Ярмарки профессий.</p>
+      </div>
+      <div>
+        <h3>МЫ В СЕТИ</h3>
+        <p><a href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener">github.com/usmoni713/GameVector</a> — код проекта и все материалы.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>КИЕВ: ЗОВ КНЯЗЯ · Ярмарка профессий 2026 · Сделано на Godot Engine</span>
+      <a class="to-top" href="#hero">НАВЕРХ ▲</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Мобильное меню
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  burger.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Появление блоков при скролле
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Лайтбокс для артефактов
+const lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.setAttribute('role', 'dialog');
+lb.setAttribute('aria-label', 'Увеличенное изображение');
+document.body.appendChild(lb);
+document.querySelectorAll('.art-card > img').forEach(im => {
+  im.addEventListener('click', () => {
+    const big = document.createElement('img');
+    big.src = im.src;
+    big.alt = im.alt;
+    lb.replaceChildren(big);
+    lb.classList.add('open');
+    document.body.classList.add('modal-open');
+  });
+});
+function closeLightbox(){
+  lb.classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+lb.addEventListener('click', closeLightbox);
+</script>
+
+<script>
+// ESC закрывает увеличенное изображение и мобильное меню
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeLightbox();
+  navLinks.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+});
+
+// Активный пункт меню при прокрутке
+const navById = new Map([...document.querySelectorAll('.nav-links a')].map(a => [a.getAttribute('href').slice(1), a]));
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navById.forEach(a => a.classList.remove('active'));
+    const active = navById.get(entry.target.id);
+    if (active) active.classList.add('active');
+  });
+}, {rootMargin:'-25% 0px -65% 0px'});
+['about','analogs','features','stages','team','contacts'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) sectionObserver.observe(el);
+});
+</script>
+
+</body>
+</html>
