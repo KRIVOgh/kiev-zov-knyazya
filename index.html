@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#0f0c07">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='1' y='6' width='5' height='17' fill='%23f2c14e'/%3E%3Crect x='18' y='6' width='5' height='17' fill='%23f2c14e'/%3E%3Crect x='3' y='10' width='18' height='13' fill='%23f2c14e'/%3E%3Crect x='10' y='14' width='4' height='9' fill='%23241808'/%3E%3Crect x='1' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3Crect x='18' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3Crect x='21' y='4' width='2' height='2' fill='%23f2c14e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/fonts.css?v=37">
-<link rel="stylesheet" href="assets/css/style.css?v=45">
+<link rel="stylesheet" href="assets/css/style.css?v=49">
 </head>
 <body>
 <a class="skip-link" href="#hero">ПЕРЕЙТИ К СОДЕРЖИМОМУ →</a>
@@ -386,20 +386,7 @@
       </div>
     </div>
 
-    <div class="subblock reveal" id="council">
-      <h3>Военный совет — собери армию к осаде</h3>
-      <p class="note" style="margin-top:0">Цены и размеры колонн — настоящие, из данных игры. Кнопками «−/+» найми колонны и посмотри, во что встанет твоя армия. Это тот же расчёт, что делает наш военный совет между волнами.</p>
-      <div id="councilRows"></div>
-      <div class="council-total">
-        <div class="stat"><b id="cSquads">0</b><span>отрядов</span></div>
-        <div class="stat"><b id="cMen">0</b><span>бойцов</span></div>
-        <div class="stat"><b id="cGold">0 ◈</b><span>в казну</span></div>
-        <div class="stat"><b id="cDps">0</b><span>урон/сек</span></div>
-      </div>
-      <div class="c-gen">🎲 <button class="c-btn" id="genDice" style="vertical-align:middle">?</button>&nbsp; Осаду возглавит: <b id="genName">…брось кубик</b></div>
-    </div>
-  </div>
-</section>
+    </section>
 
 <!-- ==================== 06 ЭТАПЫ ==================== -->
 <section class="section" id="stages">
@@ -574,10 +561,7 @@
     <div class="links-row reveal">
       <a class="gh-card" href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener" aria-label="Открыть GitHub: код проекта GameVector">
         <svg class="gh-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.523 7.523 0 0 0-4 0c-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-        <span class="gh-text">
-          <span class="gh-title">GITHUB</span>
-          <span class="gh-sub">usmoni713/GameVector · исходный код и материалы — открыть ↗</span>
-        </span>
+        <span class="gh-title">GITHUB</span></span>
       </a>
     </div>
   </div>
@@ -664,11 +648,17 @@
       </div>
       <div>
         <h3>КОНТАКТЫ</h3>
-        <p>Контакты команды и наставника — в заявке проекта и на стенде Ярмарки профессий.</p>
+        <ul>
+          <li>Телефон: +7 923 151-40-82</li>
+          <li>E-mail: UsmoniKSH@stud.omsu.ru</li>
+        </ul>
       </div>
       <div>
         <h3>МЫ В СЕТИ</h3>
-        <p><a href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener">github.com/usmoni713/GameVector</a> — код проекта и все материалы.</p>
+        <a class="gh-foot" href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener" aria-label="GitHub: GameVector">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.523 7.523 0 0 0-4 0c-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+          <span>GITHUB</span>
+        </a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -722,66 +712,7 @@ function closeLightbox(){
 lb.addEventListener('click', closeLightbox);
 
 
-/* ================= Военный совет: собери армию ================= */
-(function(){
-  const UNITS = [
-    { n: 'Пехота со щитом', icon: 'assets/img/characters/u_militia.png', men: 11, price: 8, dps: 5.8 },
-    { n: 'Лучники', icon: 'assets/img/characters/u_archer.png', men: 9, price: 12, dps: 5.6 },
-    { n: 'Копейщики', icon: 'assets/img/characters/u_spearman.png', men: 8, price: 14, dps: 8.2 },
-    { n: 'Мечники', icon: 'assets/img/characters/u_swordsman.png', men: 7, price: 16, dps: 14 },
-    { n: 'Арбалетчики', icon: 'assets/img/characters/u_crossbowman.png', men: 6, price: 18, dps: 6.9 },
-    { n: 'Лёгкая конница', icon: 'assets/img/characters/u_light_cav.png', men: 5, price: 26, dps: 13.3 },
-    { n: 'Тяжёлая конница', icon: 'assets/img/characters/u_heavy_cav.png', men: 3, price: 42, dps: 20 }
-  ];
-  const counts = UNITS.map(() => 0);
-  const rows = document.getElementById('councilRows');
 
-  UNITS.forEach((u, i) => {
-    const row = document.createElement('div');
-    row.className = 'council-row';
-    row.innerHTML =
-      '<img src="' + u.icon + '" alt="">' +
-      '<span class="c-name">' + u.n + '</span>' +
-      '<span class="c-price">' + u.men + ' чел × ' + u.price + ' ◈ · ' + u.dps.toFixed(1) + ' урон/сек за бойца</span>' +
-      '<button class="c-btn" data-d="-1">−</button>' +
-      '<span class="c-count" id="cc' + i + '">0</span>' +
-      '<button class="c-btn" data-d="1">+</button>';
-    rows.appendChild(row);
-  });
-  rows.addEventListener('click', e => {
-    const b = e.target.closest('.c-btn');
-    if (!b) return;
-    const i = [...rows.children].indexOf(b.closest('.council-row'));
-    counts[i] = Math.max(0, counts[i] + (+b.dataset.d));
-    document.getElementById('cc' + i).textContent = counts[i];
-    total();
-  });
-
-  function total(){
-    let squads = 0, men = 0, gold = 0, dps = 0;
-    UNITS.forEach((u, i) => {
-      if (!counts[i]) return;
-      squads += 1;
-      men += u.men * counts[i];
-      gold += u.price * u.men * counts[i];
-      dps += u.dps * u.men * counts[i];
-    });
-    document.getElementById('cSquads').textContent = squads;
-    document.getElementById('cMen').textContent = men;
-    document.getElementById('cGold').textContent = gold + ' ◈';
-    document.getElementById('cDps').textContent = dps.toFixed(1);
-  }
-
-  const dice = document.getElementById('genDice');
-  const GEN = ['Гарпакс', 'Мстислав Тёмный', 'Веларь Железный', 'Джучи-бахадур', 'Роджер де Флёр', 'Заместитель командующего'];
-  const TACT = ['эскалада', 'обстрел стен', 'осадные машины', 'блокада', 'подкоп', 'ложное отступление', 'вылазки'];
-  dice.addEventListener('click', () => {
-    const n = GEN[Math.floor(Math.random() * GEN.length)];
-    const t = TACT[Math.floor(Math.random() * TACT.length)];
-    const b = 14 + Math.floor(Math.random() * 70);
-    document.getElementById('genName').textContent = n + ' — тактика «' + t + '», бюджет ' + b + ' ◈';
-  });
-})();
 
 /* ================= Вода: покадровая анимация как в игре ================= */
 (function(){
