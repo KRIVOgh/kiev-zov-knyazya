@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Киев: Зов князя — замковая оборона на Godot | Ярмарка профессий 2026</title>
+<title>Киев: Зов князя — пиксельная RTS-защита замка</title>
 <meta name="description" content="Киев: Зов князя — пиксельная замковая оборона с RTS-командованием отрядами на Godot 4.7. Генералы-тактики, процедурный мир, осада и экономика. Бесплатно.">
 <meta property="og:title" content="Киев: Зов князя — пиксельная оборона на Godot">
 <meta property="og:description" content="Командуй отрядами, держи стены, спаси Киев. Бесплатно.">
-<meta property="og:image" content="assets/img/screenshots/preview_map.png">
+<meta property="og:image" content="assets/img/screenshots/screenshot_siege.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0705">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='1' y='6' width='5' height='17' fill='%23f0c04a'/%3E%3Crect x='18' y='6' width='5' height='17' fill='%23f0c04a'/%3E%3Crect x='3' y='10' width='18' height='13' fill='%23f0c04a'/%3E%3Crect x='10' y='14' width='4' height='9' fill='%23241808'/%3E%3Crect x='1' y='4' width='2' height='2' fill='%23f0c04a'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23f0c04a'/%3E%3Crect x='18' y='4' width='2' height='2' fill='%23f0c04a'/%3E%3Crect x='21' y='4' width='2' height='2' fill='%23f0c04a'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/castle-logo.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=38">
-<link rel="stylesheet" href="assets/css/style.css?v=58">
+<link rel="stylesheet" href="assets/css/style.css?v=60">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -23,44 +23,13 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#hero">
-      <svg class="brand-logo" width="38" height="38" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Герб: золотой щит, скрещённые мечи и княжеская корона">
-        <g fill="#d9e2ea">
-          <rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/>
-          <rect x="8" y="8" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/>
-          <rect x="10" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/>
-          <rect x="3" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/>
-        </g>
-        <g fill="#3a2410">
-          <rect x="3" y="3" width="6" height="1"/>
-          <rect x="2" y="4" width="8" height="3"/>
-          <rect x="3" y="7" width="6" height="1"/>
-          <rect x="4" y="8" width="4" height="2"/>
-          <rect x="5" y="10" width="2" height="2"/>
-        </g>
-        <g fill="#d4a338">
-          <rect x="3" y="4" width="6" height="3"/>
-          <rect x="4" y="7" width="4" height="1"/>
-          <rect x="5" y="8" width="2" height="2"/>
-        </g>
-        <rect x="3" y="4" width="1" height="3" fill="#f2c34e"/>
-        <g fill="#d4a338">
-          <rect x="3" y="0" width="1" height="2"/>
-          <rect x="5" y="0" width="1" height="2"/>
-          <rect x="7" y="0" width="1" height="2"/>
-          <rect x="2" y="2" width="7" height="1"/>
-        </g>
-        <g fill="#3a2410">
-          <rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/>
-          <rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/>
-        </g>
-      </svg>
+                  <img class="brand-logo" src="assets/img/castle-logo.png" alt="Логотип замка" width="34" height="34">
       <span class="brand-name">КИЕВ: ЗОВ КНЯЗЯ</span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">О проекте</a></li>
       <li><a href="#analogs">Аналоги</a></li>
       <li><a href="#features">Функционал</a></li>
-      <li><a href="#formations">Построения</a></li>
       <li><a href="#stages">Этапы</a></li>
       <li><a href="#artifacts">Артефакты</a></li>
       <li><a href="#team">Команда</a></li>
@@ -97,7 +66,7 @@
           <span class="tag">бесплатно</span>
         </div>
         <div class="hero-btns">
-          <a class="btn btn-primary" href="#formations">Попробовать в деле</a>
+          <a class="btn btn-primary" href="#features">Смотреть функционал</a>
           <a class="btn btn-ghost" href="#artifacts">Скриншоты</a>
         </div>
       </div>
@@ -439,49 +408,11 @@
   </div>
 </section>
 
-<!-- ==================== 06 ПОСТРОЕНИЯ (интерактив) ==================== -->
-<section class="section band" id="formations">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="section-title"><span class="num">06</span><h2>Построения отрядов</h2></div>
-      <p class="section-sub">Главная механика игры вживую: нажми на строй и посмотри, как перестраиваются бойцы.</p>
-    </div>
-    <div class="formation reveal">
-      <div class="f-tabs" role="group" aria-label="Выбор построения">
-        <button class="f-btn is-active" data-form="line" type="button">ШЕРЕНГА</button>
-        <button class="f-btn" data-form="wedge" type="button">КЛИН</button>
-        <button class="f-btn" data-form="diamond" type="button">РОМБ</button>
-        <button class="f-btn" data-form="ring" type="button">КОЛЬЦО</button>
-        <button class="f-btn" data-form="hollow" type="button">ПОЛОЕ КОЛЬЦО</button>
-        <button class="f-btn" data-form="wall" type="button">СТЕНА ЩИТОВ</button>
-      </div>
-      <div class="f-stage" id="fStage" aria-hidden="true">
-        <div class="f-badge">ОТРЯД · 10 БОЙЦОВ</div>
-        <img class="f-unit" src="assets/img/characters/u_militia.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_spearman.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_swordsman.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_archer.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_crossbowman.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_militia.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_spearman.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_swordsman.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_archer.png" alt="" loading="lazy">
-        <img class="f-unit" src="assets/img/characters/u_crossbowman.png" alt="" loading="lazy">
-      </div>
-      <div class="f-caption" aria-live="polite">
-        <b id="fCapTitle">ШЕРЕНГА</b>
-        <span id="fCapText">Ровный фронт — максимум стрелков в залпе и плотный строй против пехоты.</span>
-      </div>
-      <p class="f-hint">Всего в игре <b>8 строёв</b> и <b>8 команд</b> в HUD — от «держать позицию» до «на стены».</p>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 07 ЭТАПЫ ==================== -->
+<!-- ==================== 06 ЭТАПЫ ==================== -->
 <section class="section" id="stages">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">07</span><h2>Этапы работы</h2></div>
+      <div class="section-title"><span class="num">06</span><h2>Этапы работы</h2></div>
       <p class="section-sub">Четыре этапа уже позади — идёт полировка перед релизом.</p>
     </div>
     <div class="timeline">
@@ -514,11 +445,11 @@
   </div>
 </section>
 
-<!-- ==================== 08 ЦЕЛЬ И ЗАДАЧИ ==================== -->
+<!-- ==================== 07 ЦЕЛЬ И ЗАДАЧИ ==================== -->
 <section class="section band" id="goal">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">08</span><h2>Цель и задачи</h2></div>
+      <div class="section-title"><span class="num">07</span><h2>Цель и задачи</h2></div>
       <p class="section-sub">Игра уже играбельна — теперь доводим до релиза.</p>
     </div>
     <div class="goal-box reveal">
@@ -539,11 +470,11 @@
   </div>
 </section>
 
-<!-- ==================== 09 ЦА И СТЕЙКХОЛДЕРЫ ==================== -->
+<!-- ==================== 08 ЦА И СТЕЙКХОЛДЕРЫ ==================== -->
 <section class="section" id="audience">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">09</span><h2>Целевая аудитория</h2></div>
+      <div class="section-title"><span class="num">08</span><h2>Целевая аудитория</h2></div>
       <p class="section-sub">Кому полезен проект и кто в нём заинтересован — включая стейкхолдеров.</p>
     </div>
     <div class="grid-4">
@@ -578,11 +509,11 @@
   </div>
 </section>
 
-<!-- ==================== 10 ЭКОНОМИКА ==================== -->
+<!-- ==================== 09 ЭКОНОМИКА ==================== -->
 <section class="section band" id="economy">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">10</span><h2>Экономика проекта</h2></div>
+      <div class="section-title"><span class="num">09</span><h2>Экономика проекта</h2></div>
       <p class="section-sub">Весь наш стек — свободное ПО. Инвестируем только время.</p>
     </div>
     <div class="table-scroll reveal">
@@ -617,11 +548,11 @@
   </div>
 </section>
 
-<!-- ==================== 11 АРТЕФАКТЫ ==================== -->
+<!-- ==================== 10 АРТЕФАКТЫ ==================== -->
 <section class="section" id="artifacts">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">11</span><h2>Артефакты проекта</h2></div>
+      <div class="section-title"><span class="num">10</span><h2>Артефакты проекта</h2></div>
       <p class="section-sub">Настоящие скриншоты и спрайты прямо из проекта. Нажми на картинку — откроется крупно.</p>
     </div>
     <div class="art-grid">
@@ -648,7 +579,7 @@
       </figure>
       <figure class="art-card reveal">
         <div class="art-media is-zoom">
-          <img src="assets/img/screenshots/preview_map.png" alt="Превью процедурной карты с замком и войсками" loading="lazy">
+          <img src="assets/img/screenshots/screenshot_siege.png" alt="Осада из игры: замок, защитники, враги и осадные башни" loading="lazy">
         </div>
         <figcaption>Осада из игры: замок, защитники, враги и осадные башни</figcaption>
       </figure>
@@ -669,11 +600,11 @@
   </div>
 </section>
 
-<!-- ==================== 12 КОМАНДА ==================== -->
+<!-- ==================== 11 КОМАНДА ==================== -->
 <section class="section band" id="team">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">12</span><h2>Команда проекта</h2></div>
+      <div class="section-title"><span class="num">11</span><h2>Команда проекта</h2></div>
       <p class="section-sub">Нас трое — у каждого своя часть общего дела.</p>
     </div>
     <div class="grid-3">
@@ -699,11 +630,11 @@
   </div>
 </section>
 
-<!-- ==================== 13 ЗНАЧИМОСТЬ ==================== -->
+<!-- ==================== 12 ЗНАЧИМОСТЬ ==================== -->
 <section class="section" id="value">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">13</span><h2>Значимость для участников</h2></div>
+      <div class="section-title"><span class="num">12</span><h2>Значимость для участников</h2></div>
       <p class="section-sub">Чему мы научились, пока делали игру.</p>
     </div>
     <div class="grid-3">
@@ -754,12 +685,10 @@
         </div>
       </div>
       <div class="cta-art-wrap">
-        <picture>
-          <source srcset="assets/img/art/castle.webp" type="image/webp">
-          <img class="cta-art" src="assets/img/art/castle.png" alt="Пиксельная иллюстрация: замок князя с синими шатрами башен и горящими окнами" loading="lazy" width="760" height="760">
-        </picture>
-      </div>
-    </div>
+        <div class="castle-emblem-card" aria-hidden="false">
+          <img class="castle-emblem" src="assets/img/castle-logo.png" alt="Киев: Зов князя" width="180" height="180" loading="lazy">
+        </div>
+      </div>/div>
   </div>
 </section>
 
@@ -903,89 +832,6 @@ navById.forEach((a, id) => {
   if (el) sectionObserver.observe(el);
 });
 
-/* ================= Демо построений ================= */
-(function(){
-  const stage = document.getElementById('fStage');
-  if (!stage) return;
-  const units = [...stage.querySelectorAll('.f-unit')];
-  const btns = [...document.querySelectorAll('.f-btn')];
-  const capTitle = document.getElementById('fCapTitle');
-  const capText = document.getElementById('fCapText');
-
-  const CAPTIONS = {
-    line:   ['ШЕРЕНГА', 'Ровный фронт — максимум стрелков в залпе и плотный строй против пехоты.'],
-    wedge:  ['КЛИН', 'Врезается в центр врага, разрывает порядок и раскидывает строй по сторонам.'],
-    diamond:['РОМБ', 'Круговое охранение: отряд дерётся в любую сторону и не подставляет фланги.'],
-    ring:   ['КОЛЬЦО', 'Плотное кольцо: строй держит удар с любой стороны, конница не пробивает его с ходу.'],
-    hollow: ['ПОЛОЕ КОЛЬЦО', 'Широкий круг: обхватывает отряд врага и не даёт ему выйти из боя.'],
-    wall:   ['СТЕНА ЩИТОВ', 'Два ряда щитов — блок стрел и удвоенная плотность на узком проходе.']
-  };
-
-  function positions(name){
-    const n = units.length, out = [];
-    if (name === 'line'){
-      for (let i = 0; i < n; i++) out.push([(i - (n - 1) / 2) * 50, 0]);
-    } else if (name === 'wedge'){
-      const rows = [1,2,3,4];
-      rows.forEach((count, r) => {
-        for (let i = 0; i < count; i++) out.push([(i - (count - 1) / 2) * 54, (r - 1.5) * 64]);
-      });
-    } else if (name === 'diamond'){
-      const rows = [1,2,4,2,1];
-      rows.forEach((count, r) => {
-        for (let i = 0; i < count; i++) out.push([(i - (count - 1) / 2) * 50, (r - 2) * 60]);
-      });
-    } else if (name === 'ring' || name === 'hollow'){
-      const rad = name === 'ring' ? 104 : 128;
-      for (let i = 0; i < n; i++){
-        const a = -Math.PI / 2 + i * 2 * Math.PI / n;
-        out.push([Math.cos(a) * rad, Math.sin(a) * rad]);
-      }
-    } else if (name === 'wall'){
-      for (let i = 0; i < n; i++) out.push([((i % 5) - 2) * 48, (Math.floor(i / 5) - 0.5) * 40]);
-    }
-    return out;
-  }
-
-  let current = 'line';
-  function apply(name){
-    const W = stage.clientWidth, H = stage.clientHeight;
-    const s = Math.max(.58, Math.min(W / 520, H / 330, 1.25));
-    const uw = Math.round(44 * s);
-    positions(name).forEach(([x, y], i) => {
-      const u = units[i];
-      if (!u) return;
-      u.style.width = uw + 'px';
-      u.style.transitionDelay = (i * 22) + 'ms';
-      u.style.transform = 'translate(-50%,-50%) translate(' + (x * s).toFixed(1) + 'px,' + (y * s).toFixed(1) + 'px)';
-    });
-    const [t, d] = CAPTIONS[name];
-    capTitle.textContent = t;
-    capText.textContent = d;
-    btns.forEach(b => {
-      const on = b.dataset.form === name;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    current = name;
-  }
-
-  btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.form)));
-
-  let rt;
-  window.addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => apply(current), 120);
-  });
-
-  // первый показ — после загрузки шрифтов/картинок
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => apply('line'));
-  } else {
-    apply('line');
-  }
-  apply('line');
-})();
 </script>
 </body>
 </html>
