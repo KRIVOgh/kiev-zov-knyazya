@@ -867,19 +867,44 @@ p.role{
 
 /* ---------- 11. CTA + футер ---------- */
 .cta{
-  padding:clamp(56px,6vw,84px) 0;
+  padding:clamp(56px,6vw,88px) 0;
   border-top:1px solid rgba(240,192,74,.1);
   background:
-    radial-gradient(700px 320px at 50% 0%, rgba(240,192,74,.09), transparent 65%),
-    linear-gradient(180deg,#0d0906,#0a0705);
-  text-align:center;
+    radial-gradient(520px 300px at 6% 45%, rgba(240,192,74,.09), transparent 70%),
+    #0a0705;
+  overflow:hidden;
 }
+.cta-inner{
+  display:grid;grid-template-columns:1fr .82fr;
+  gap:clamp(24px,4vw,56px);align-items:center;
+}
+.cta-copy{min-width:0}
 .cta h2{
   font-size:clamp(18px,2.2vw,26px);line-height:1.5;
   color:var(--text);margin-bottom:14px;
 }
-.cta p{color:var(--text-2);font-size:var(--fs-lead);max-width:56ch;margin:0 auto 28px}
-.cta-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta p{color:var(--text-2);font-size:var(--fs-lead);max-width:46ch;margin:0 0 28px}
+.cta-btns{display:flex;flex-wrap:wrap;gap:14px}
+.cta-art-wrap{
+  position:relative;display:flex;justify-content:center;
+}
+.cta-art-wrap picture{display:flex;justify-content:center;width:100%}
+.cta-art-wrap::before{
+  content:'';position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  width:min(120%,460px);aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(circle, rgba(240,192,74,.13) 0%, rgba(240,192,74,.05) 42%, transparent 68%);
+}
+.cta-art{
+  position:relative;
+  width:100%;max-width:380px;height:auto;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.6));
+  animation:castleFloat 9s ease-in-out infinite;
+}
+@keyframes castleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
 
 footer{
   background:linear-gradient(180deg,#0c0906,#070504);
@@ -949,7 +974,7 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .bob,.hero-scene .river,.hero-badge i,.stage.current::before{animation:none}
+  .bob,.hero-scene .river,.hero-badge i,.stage.current::before,.cta-art{animation:none}
   .f-unit{transition:none}
   *{transition-duration:.01ms!important}
 }
@@ -973,6 +998,10 @@ body.modal-open{overflow:hidden}
   .art-card figcaption{flex:1;align-self:center;text-align:left;padding:0 10px 0 0;margin:0}
   .footer-grid{grid-template-columns:1fr 1fr}
   .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .cta-inner{grid-template-columns:1fr;gap:32px}
+  .cta-art-wrap{order:-1}
+  .cta-art{max-width:280px}
+  .cta p{max-width:none}
 }
 
 /* --- Мобильная навигация --- */
