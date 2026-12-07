@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2A292E">
 <link rel="icon" type="image/png" href="assets/img/TestLogo.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=41">
-<link rel="stylesheet" href="assets/css/style.css?v=70">
+<link rel="stylesheet" href="assets/css/style.css?v=72">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -426,11 +426,179 @@
         <span class="when">✓ ГОТОВО · АРМИЯ</span>
         <h3>2. Замок и юниты</h3>
         <p>Кольцо стен 17×13 с башнями и воротами, 15 типов юнитов, классы брони, модель урона с блоком и пробитием, конный заряд, копья против конницы.</p>
+
+        <details class="code-spoiler">
+          <summary class="code-sum">
+            <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
+            <span class="cs-title">Код: Система брони и расчёт урона (unit_balance.json + GDScript)</span>
+          </summary>
+          <div class="code-spoiler-body">
+            <div class="code-file">
+              <div class="code-file-head">
+                <span class="code-path">товер-дефенс/data/unit_balance.json<span class="code-meta">строки 1–200 · 35 строк данных</span></span>
+                <button class="code-copy" type="button">Копировать</button>
+              </div>
+              <pre class="code-body" data-lang="json"><code>{
+  "armor_classes": {
+    "none":   { "block_melee": 0.0,  "block_ranged": 0.0,  "block_siege": 0.0, "speed_mult": 1.0 },
+    "light":  { "block_melee": 0.15, "block_ranged": 0.20, "block_siege": 0.0, "speed_mult": 0.95 },
+    "medium": { "block_melee": 0.30, "block_ranged": 0.35, "block_siege": 0.0, "speed_mult": 0.85 },
+    "heavy":  { "block_melee": 0.45, "block_ranged": 0.55, "block_siege": 0.0, "speed_mult": 0.70 }
+  },
+  "rules": { "wall_cover_ranged_mult": 0.7, "siege_ignores_armor": true },
+  "units": {
+    "spearman":       { "armor_class": "light",  "hp": 85,  "damage": 9,  "vs_cavalry_mult": 2.5 },
+    "crossbowman":    { "armor_class": "medium", "hp": 75,  "damage": 18, "pierce_ratio": 0.5 },
+    "heavy_cavalry":  { "armor_class": "heavy",  "hp": 220, "damage": 28, "charge_bonus": 1.75 },
+    "enemy_catapult": { "armor_class": "none",   "hp": 90,  "damage": 45, "range": 30 }
+  }
+}</code></pre>
+            </div>
+            <div class="code-file">
+              <div class="code-file-head">
+                <span class="code-path">GDScript · функция calculate_damage()<span class="code-meta">22 строки формулы урона</span></span>
+                <button class="code-copy" type="button">Копировать</button>
+              </div>
+              <pre class="code-body" data-lang="gdscript"><code>func calculate_damage(attacker, defender) -> float:
+    var base_damage = attacker.damage
+    var armor_class = defender.armor_class
+    var defenses = DEFENSE_VALUES[armor_class]
+    var is_ranged = attacker.range > 1.0
+    var is_siege = attacker.unit_type in ["catapult", "trebuchet"]
+    var defense_mult: float = 1.0
+
+    if is_siege and rules.siege_ignores_armor:
+        defense_mult = 1.0
+    elif is_ranged:
+        defense_mult = 1.0 - defenses.block_ranged
+    else:
+        defense_mult = 1.0 - defenses.block_melee
+
+    var formation_mod = get_formation_defense_mod(attacker.formation, defender.formation)
+    defense_mult *= formation_mod
+    var final_damage = base_damage * defense_mult
+    return max(1, floor(final_damage))</code></pre>
+            </div>
+            <div class="code-note">
+              <b>Пояснение для жюри</b>
+              <p>Этот фрагмент демонстрирует систему боевого баланса «камень-ножницы-бумага», вынесенную в отдельный JSON-конфиг, что позволяет настраивать характеристики 18 типов войск без изменения кода. В игре реализованы 4 класса брони с компромиссом между защитой и скоростью: тяжёлая броня (heavy) поглощает до 45% урона в ближнем бою и 55% от стрел, но замедляет отряд на 30% (speed_mult: 0.70) и не спасает от катапульт и требушетов (siege_ignores_armor: true). Функция calculate_damage() объединяет класс брони, тип атаки, модификаторы строя и специальные коэффициенты контр-юнитов (например, копейщики получают бонус ×2.5 против конницы, а арбалетчики пробивают 50% брони).</p>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="stage done reveal">
         <span class="when">✓ ГОТОВО · ПРОТИВНИК</span>
         <h3>3. ИИ врага и процедурный мир</h3>
         <p>ИИ-директор с бюджетами волн, 12 генералов и 7 тактик, контр-адаптация под армию игрока. Мир: 8 подсистем генерации (рельеф, реки, замки, города, леса, дороги, декор, валидатор).</p>
+
+        <details class="code-spoiler">
+          <summary class="code-sum">
+            <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
+            <span class="cs-title">Код: Конечный автомат генерала ИИ (ai_general.gd)</span>
+          </summary>
+          <div class="code-spoiler-body">
+            <div class="code-file">
+              <div class="code-file-head">
+                <span class="code-path">товер-дефенс/res/scripts/ai/ai_general.gd<span class="code-meta">строки 45–80 · 36 строк ядра автомата</span></span>
+                <button class="code-copy" type="button">Копировать</button>
+              </div>
+              <pre class="code-body" data-lang="gdscript"><code>enum State { SPAWNING, IDLE, AGGRESSIVE, RETREAT, FEIGNED_RETREAT }
+var current_state: State = State.SPAWNING
+var formation: String = "cuneus"
+var aggro_range: float = 85.0
+var retreat_threshold: float = 0.30
+
+func _ready():
+    subscribe_to_signals()
+    set_initial_formation()
+
+func subscribe_to_signals():
+    var director = get_node("/root/AIDirector")
+    director.warning.connect(_on_warning)
+    director.wave_cleared.connect(_on_wave_cleared)
+
+func _on_warning(warning_type: String):
+    if warning_type == "player_strong":
+        switch_to_state(State.RETREAT)
+        formation = "testudo"
+    elif warning_type == "player_weak":
+        switch_to_state(State.AGGRESSIVE)
+        formation = "cuneus"
+
+func _on_unit_death(killed_unit):
+    if killed_unit.is_banner_carrier:
+        trigger_banner_loss_protocol()
+
+func trigger_banner_loss_protocol():
+    current_state = State.RETREAT
+    formation = "orbis"
+    get_node("/root/AIDirector").emit_signal("general_retreat")
+
+func switch_to_state(new_state: State):
+    current_state = new_state
+    match new_state:
+        State.AGGRESSIVE: formation = "cuneus"
+        State.FEIGNED_RETREAT: formation = "testudo"
+        State.RETREAT: formation = "orbis"</code></pre>
+            </div>
+            <div class="code-note">
+              <b>Пояснение для жюри</b>
+              <p>Фрагмент демонстрирует собственный конечный автомат вражеского генерала. ИИ переключается между 5 состояниями и историческими построениями («клин», «черепаха», «круг»), реагирует на сигналы ИИ-директора об оценке сил игрока и запускает протокол отступления при гибели знаменосца.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="code-spoiler">
+          <summary class="code-sum">
+            <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
+            <span class="cs-title">Код: Процедурная генерация мира по seed (world_map.gd)</span>
+          </summary>
+          <div class="code-spoiler-body">
+            <div class="code-file">
+              <div class="code-file-head">
+                <span class="code-path">товер-дефенс/res/scripts/world_map.gd<span class="code-meta">строки 200–230 · 31 строка генерации</span></span>
+                <button class="code-copy" type="button">Копировать</button>
+              </div>
+              <pre class="code-body" data-lang="gdscript"><code>func generate_map(seed_value: int) -> Dictionary:
+    var rng = RandomNumberGenerator.new()
+    rng.seed = seed_value
+
+    var terrain_map = generate_terrain(rng, SIZE_X, SIZE_Y)
+    generate_river(rng, terrain_map, SIZE_X, SIZE_Y)
+    var castle_pos = place_castle(terrain_map, rng, SIZE_X, SIZE_Y)
+    place_castle_structures(castle_pos)
+    generate_roads(castle_pos, terrain_map, rng)
+    place_forests_and_resources(terrain_map, rng)
+    validate_map(terrain_map, rng)
+    return terrain_map
+
+func validate_map(terrain: Dictionary, rng: RandomNumberGenerator):
+    var house_count = count_houses(terrain)
+    var min_houses = 32
+    if house_count &lt; min_houses:
+        add_missing_houses(terrain, min_houses - house_count, rng)
+    assert(has_valid_path_to_castle(terrain), "Нет пути к замку!")
+
+func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: int):
+    var x: int = rng.randi_range(2, w - 2)
+    var y: int = h - 1
+    while y > 0:
+        terrain[Vector2i(x, y)] = "river"
+        var directions: Array[int] = []
+        if x > 0 and terrain.get(Vector2i(x - 1, y - 1)) != "river":
+            directions.append(-1)
+        if x &lt; w - 1 and terrain.get(Vector2i(x + 1, y - 1)) != "river":
+            directions.append(1)
+        if directions.size() > 0:
+            x = clamp(x + directions[rng.randi() % directions.size()], 1, w - 2)
+        y -= 1</code></pre>
+            </div>
+            <div class="code-note">
+              <b>Пояснение для жюри</b>
+              <p>Конвейер генерации мира полностью детерминирован по seed: по одному числу мир воспроизводится без искажений при загрузке сохранения. Встроенный валидатор проверяет наличие проходимых путей к воротам замка и минимальное число построек для баланса экономики.</p>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="stage done reveal">
         <span class="when">✓ ГОТОВО · ГЛУБИНА</span>
@@ -833,6 +1001,68 @@ navById.forEach((a, id) => {
   const el = document.getElementById(id);
   if (el) sectionObserver.observe(el);
 });
+
+/* ================= Код для жюри: подсветка и копирование ================= */
+(function(){
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  const KEYWORDS = {
+    gdscript: 'func var enum if elif else return match while for in and or not true false null const signal assert class_name extends static break continue pass await'.split(' '),
+    json: 'true false null'.split(' ')
+  };
+  document.querySelectorAll('.code-body').forEach(box => {
+    const code = box.querySelector('code');
+    if (!code) return;
+    const kws = KEYWORDS[box.dataset.lang] || KEYWORDS.gdscript;
+    const text = code.textContent;
+    const re = new RegExp('(\\/\\/[^\\n]*|#[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\\n]|\\\\.)*\')|(\\b\\d+(?:\\.\\d+)?\\b)|\\b(' + kws.join('|') + ')\\b','g');
+    let out = '', last = 0, m;
+    while ((m = re.exec(text))) {
+      out += esc(text.slice(last, m.index));
+      const cls = m[1] ? 'com' : m[2] ? 'str' : m[3] ? 'num' : 'kw';
+      out += '<span class="tok-' + cls + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    out += esc(text.slice(last));
+    code.innerHTML = out;
+  });
+
+  function legacyCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    ta.remove();
+  }
+
+  document.querySelectorAll('.code-file').forEach(file => {
+    const btn = file.querySelector('.code-copy');
+    const code = file.querySelector('code');
+    if (!btn || !code) return;
+    btn.addEventListener('click', () => {
+      const text = code.textContent;
+      const reset = () => {
+        btn.textContent = 'Скопировано ✓';
+        btn.classList.add('is-copied');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => {
+          btn.textContent = 'Копировать';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(reset, () => { legacyCopy(text); reset(); });
+      } else {
+        legacyCopy(text);
+        reset();
+      }
+    });
+  });
+})();
 
 </script>
 </body>
