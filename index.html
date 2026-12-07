@@ -9,10 +9,10 @@
 <meta property="og:description" content="Командуй отрядами, держи стены, спаси Киев. Бесплатно.">
 <meta property="og:image" content="assets/img/screenshots/screenshot_siege.png">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0705">
-<link rel="icon" type="image/png" href="assets/img/castle-logo.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=38">
-<link rel="stylesheet" href="assets/css/style.css?v=60">
+<meta name="theme-color" content="#2A292E">
+<link rel="icon" type="image/png" href="assets/img/TestLogo.png">
+<link rel="stylesheet" href="assets/css/fonts.css?v=41">
+<link rel="stylesheet" href="assets/css/style.css?v=70">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -23,7 +23,7 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#hero">
-                  <img class="brand-logo" src="assets/img/castle-logo.png" alt="Логотип замка" width="34" height="34">
+                  <img class="brand-logo" src="assets/img/TestLogo.png" alt="Логотип замка" width="34" height="34">
       <span class="brand-name">КИЕВ: ЗОВ КНЯЗЯ</span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -51,7 +51,7 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="hero-badge"><i aria-hidden="true"></i>EXPOTECH JUNIOR · ЯРМАРКА ПРОФЕССИЙ 2026</span>
-        <h1>КИЕВ<small>ЗОВ КНЯЗЯ</small></h1>
+        <h1><span class="title-main">КИЕВ</span><small>ЗОВ КНЯЗЯ</small></h1>
         <p class="hero-sub">КОМАНДУЙ ОТРЯДАМИ. ДЕРЖИ СТЕНЫ. СПАСИ КИЕВ.</p>
         <p class="hero-desc">
           Пиксельная замковая оборона с RTS-командованием на Godot 4.7. Здесь нет башен —
@@ -74,6 +74,7 @@
       <div class="hero-right">
         <!-- Пиксельная сцена из настоящих спрайтов игры -->
         <div class="hero-scene" role="img" aria-label="Пиксельная сцена из игры: защитники Киева на стене замка и враги на подступах">
+          <span class="scene-frame" aria-hidden="true"></span>
           <div class="river" id="river"></div>
           <div class="scene-hud">ВОЛНА <b>4</b>/10</div>
 
@@ -375,13 +376,13 @@
           <table class="small">
             <thead><tr><th>Отряд</th><th>Размер</th><th>Цена/бойца</th></tr></thead>
             <tbody>
-              <tr><td>Пехота со щитом</td><td>8–14</td><td>8 ◈</td></tr>
-              <tr><td>Лучники</td><td>6–12</td><td>12 ◈</td></tr>
-              <tr><td>Копейщики</td><td>6–10</td><td>14 ◈</td></tr>
-              <tr><td>Мечники</td><td>5–9</td><td>16 ◈</td></tr>
-              <tr><td>Арбалетчики</td><td>4–8</td><td>18 ◈</td></tr>
-              <tr><td>Лёгкая конница</td><td>3–6</td><td>26 ◈</td></tr>
-              <tr><td>Тяжёлая конница</td><td>2–4</td><td>42 ◈</td></tr>
+              <tr><td>Пехота со щитом</td><td>8–14</td><td class="price">8 <span class="coin">◈</span></td></tr>
+              <tr><td>Лучники</td><td>6–12</td><td class="price">12 <span class="coin">◈</span></td></tr>
+              <tr><td>Копейщики</td><td>6–10</td><td class="price">14 <span class="coin">◈</span></td></tr>
+              <tr><td>Мечники</td><td>5–9</td><td class="price">16 <span class="coin">◈</span></td></tr>
+              <tr><td>Арбалетчики</td><td>4–8</td><td class="price">18 <span class="coin">◈</span></td></tr>
+              <tr><td>Лёгкая конница</td><td>3–6</td><td class="price">26 <span class="coin">◈</span></td></tr>
+              <tr><td>Тяжёлая конница</td><td>2–4</td><td class="price">42 <span class="coin">◈</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -686,9 +687,10 @@
       </div>
       <div class="cta-art-wrap">
         <div class="castle-emblem-card" aria-hidden="false">
-          <img class="castle-emblem" src="assets/img/castle-logo.png" alt="Киев: Зов князя" width="180" height="180" loading="lazy">
+          <img class="castle-emblem" src="assets/img/TestLogo.png" alt="Киев: Зов князя" width="180" height="180" loading="lazy">
         </div>
-      </div>/div>
+      </div>
+    </div>
   </div>
 </section>
 
