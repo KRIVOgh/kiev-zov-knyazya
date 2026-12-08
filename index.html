@@ -10,9 +10,9 @@
 <meta property="og:image" content="assets/img/screenshots/screenshot_siege.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2A292E">
-<link rel="icon" type="image/png" href="assets/img/TestLogo.png">
+<link rel="icon" type="image/png" href="assets/img/logo-128.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=41">
-<link rel="stylesheet" href="assets/css/style.css?v=72">
+<link rel="stylesheet" href="assets/css/style.css?v=114">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -23,25 +23,28 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#hero">
-                  <img class="brand-logo" src="assets/img/TestLogo.png" alt="Логотип замка" width="34" height="34">
+                  <img class="brand-logo" src="assets/img/logo-128.png" alt="Логотип замка" width="34" height="34">
       <span class="brand-name">КИЕВ: ЗОВ КНЯЗЯ</span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">О проекте</a></li>
+      <li><a href="#history">История</a></li>
       <li><a href="#analogs">Аналоги</a></li>
       <li><a href="#features">Функционал</a></li>
       <li><a href="#stages">Этапы</a></li>
+      <li><a href="#comic">Комикс</a></li>
       <li><a href="#artifacts">Артефакты</a></li>
       <li><a href="#team">Команда</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
-    <a class="nav-cta" href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener">
+    <a class="nav-cta" href="https://github.com/usmoni713/GameVector" target="_blank" rel="noopener" aria-label="GitHub: код проекта GameVector">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.523 7.523 0 0 0-4 0c-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-      GITHUB
+      <span class="nav-cta-label">GITHUB</span>
     </a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </header>
+<div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
 
 <main>
 
@@ -50,7 +53,7 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="hero-badge"><i aria-hidden="true"></i>EXPOTECH JUNIOR · ЯРМАРКА ПРОФЕССИЙ 2026</span>
+        <span class="hero-badge"><i aria-hidden="true"></i>В РАЗРАБОТКЕ • GODOT 4.7 • 2026</span>
         <h1><span class="title-main">КИЕВ</span><small>ЗОВ КНЯЗЯ</small></h1>
         <p class="hero-sub">КОМАНДУЙ ОТРЯДАМИ. ДЕРЖИ СТЕНЫ. СПАСИ КИЕВ.</p>
         <p class="hero-desc">
@@ -73,50 +76,26 @@
 
       <div class="hero-right">
         <!-- Пиксельная сцена из настоящих спрайтов игры -->
-        <div class="hero-scene" role="img" aria-label="Пиксельная сцена из игры: защитники Киева на стене замка и враги на подступах">
+        <div class="hero-scene" role="img" aria-label="Пиксельная сцена: две большие дружины — лучники слева и мечники справа — стоят на поле перед замком с двумя башнями и воротами">
           <span class="scene-frame" aria-hidden="true"></span>
           <div class="river" id="river"></div>
-          <div class="scene-hud">ВОЛНА <b>4</b>/10</div>
 
-          <!-- деревья на переднем плане по краям -->
-          <img class="sp sp-tree" src="assets/img/world/tree_oak.png" alt="" style="bottom:-12px;left:-7%;width:clamp(96px,21%,150px);z-index:6" loading="lazy">
-          <img class="sp sp-tree" src="assets/img/world/tree_pine.png" alt="" style="bottom:-8px;right:-5%;width:clamp(66px,14%,104px);z-index:6" loading="lazy">
+          <!-- два отряда по 42 бойца (6×7): сетку наполняет скрипт -->
+          <div class="squad squad-left" data-unit="u_archer" data-count="42" aria-hidden="true"></div>
+          <div class="squad squad-right" data-unit="u_swordsman" data-count="42" aria-hidden="true"></div>
 
-          <!-- атакующие враги: передовой строй и вторая линия -->
-          <div class="enemy-back">
-            <img class="bob" src="assets/img/characters/e_militia.png" alt="" style="animation-delay:.2s" loading="lazy">
-            <img class="bob" src="assets/img/characters/e_archer.png" alt="" style="animation-delay:.5s" loading="lazy">
-            <img class="bob" src="assets/img/characters/e_militia.png" alt="" style="animation-delay:.8s" loading="lazy">
-          </div>
-          <div class="enemy-line">
-            <img class="sp-enemy bob" src="assets/img/characters/e_militia.png" alt="" style="animation-delay:.15s" loading="lazy">
-            <img class="sp-enemy bob" src="assets/img/characters/e_spearman.png" alt="" style="animation-delay:.4s" loading="lazy">
-            <img class="sp-enemy bob" src="assets/img/characters/e_militia.png" alt="" style="animation-delay:.65s" loading="lazy">
-            <img class="sp-enemy bob" src="assets/img/characters/e_spearman.png" alt="" style="animation-delay:.9s" loading="lazy">
-          </div>
-
-          <!-- стена и ворота -->
+          <!-- крепость: стена между башнями и ворота по центру; стены и башни пустые -->
           <div class="wall"></div>
-          <img class="sp sp-gate" src="assets/img/world/gate.png" alt="" style="bottom:0;left:50%;transform:translateX(-50%)" loading="lazy">
-
-          <!-- защитники в ряд на стене -->
-          <img class="sp sp-inf bob" src="assets/img/characters/u_militia.png" alt="" style="bottom:calc(var(--wall-h) - 10px);left:24%;animation-delay:.1s" loading="lazy">
-          <img class="sp sp-inf bob" src="assets/img/characters/u_spearman.png" alt="" style="bottom:calc(var(--wall-h) - 10px);left:35%;animation-delay:.35s" loading="lazy">
-          <img class="sp sp-inf bob" src="assets/img/characters/u_swordsman.png" alt="" style="bottom:calc(var(--wall-h) - 10px);left:46%;animation-delay:.55s" loading="lazy">
-          <img class="sp sp-inf bob" src="assets/img/characters/u_archer.png" alt="" style="bottom:calc(var(--wall-h) - 10px);left:57%;animation-delay:.75s" loading="lazy">
-          <img class="sp sp-inf bob" src="assets/img/characters/u_crossbowman.png" alt="" style="bottom:calc(var(--wall-h) - 10px);left:68%;animation-delay:.95s" loading="lazy">
-
-          <!-- куст на поляне -->
-          <img class="sp sp-bush" src="assets/img/world/tree_bush.png" alt="" style="bottom:calc(var(--wall-h) + 26px);right:14%;z-index:2" loading="lazy">
+          <img class="sp sp-tower" src="assets/img/world/tower.png" alt="" style="left:var(--sp-edge)" loading="lazy">
+          <img class="sp sp-tower" src="assets/img/world/tower.png" alt="" style="right:var(--sp-edge)" loading="lazy">
+          <img class="sp sp-gate" src="assets/img/world/gate.png" alt="" style="left:50%;transform:translateX(-50%)" loading="lazy">
         </div>
       </div>
     </div>
 
     <div class="hero-stats">
-      <div class="stat"><b>15</b><span>типов юнитов</span></div>
-      <div class="stat"><b>7</b><span>тактик ИИ</span></div>
-      <div class="stat"><b>10</b><span>волн до победы</span></div>
-      <div class="stat"><b>8</b><span>боевых построений</span></div>
+      <div class="stat"><b>8</b><span>типов юнитов</span></div>
+      <div class="stat"><b>5–<span class="inf">∞</span></b><span>волн до победы</span></div>
     </div>
   </div>
 </section>
@@ -162,11 +141,31 @@
   </div>
 </section>
 
-<!-- ==================== 02 ПРОБЛЕМАТИКА ==================== -->
+<!-- ==================== 02 ИСТОРИЯ ==================== -->
+<section class="section" id="history">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">02</span><h2>История проекта</h2></div>
+      <p class="section-sub">Как появилась игра, откуда пришёл сеттинг и что стоит за нашей Древней Русью.</p>
+    </div>
+    <div class="history-card reveal">
+      <div class="history-slot">
+        <p class="history-text">Мы создавали эту игру с простой целью: взять за основу лучшие идеи <b>Aldmark&nbsp;Calls&nbsp;for&nbsp;Aid</b> и вывести их на новый уровень. Мы разработали собственный <b>уникальный стиль</b> и уделили особое внимание <b>оптимизации</b>, чтобы игра плавно работала даже на слабых ПК. А чтобы вам не пришлось скучать, мы расширили геймплей и добавили <b>образовательный уклон</b> — теперь в процессе игры можно не просто развлекаться, но и узнавать много нового.</p>
+        <ul class="history-tags" aria-label="Ключевые тезисы">
+          <li>Свой стиль</li>
+          <li>Оптимизация для слабых ПК</li>
+          <li>Образовательный геймплей</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 ПРОБЛЕМАТИКА ==================== -->
 <section class="section band" id="problems">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">02</span><h2>Проблематика</h2></div>
+      <div class="section-title"><span class="num">03</span><h2>Проблематика</h2></div>
       <p class="section-sub">Три проблемы, которые решает наш проект.</p>
     </div>
     <div class="grid-3">
@@ -189,11 +188,11 @@
   </div>
 </section>
 
-<!-- ==================== 03 АКТУАЛЬНОСТЬ ==================== -->
+<!-- ==================== 04 АКТУАЛЬНОСТЬ ==================== -->
 <section class="section" id="relevance">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">03</span><h2>Актуальность</h2></div>
+      <div class="section-title"><span class="num">04</span><h2>Актуальность</h2></div>
       <p class="section-sub">Почему «Киев: Зов князя» нужен именно сейчас.</p>
     </div>
     <div class="relevance-list">
@@ -222,11 +221,11 @@
   </div>
 </section>
 
-<!-- ==================== 04 АНАЛОГИ ==================== -->
+<!-- ==================== 05 АНАЛОГИ ==================== -->
 <section class="section band" id="analogs">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">04</span><h2>Аналоги и прототипы</h2></div>
+      <div class="section-title"><span class="num">05</span><h2>Аналоги и прототипы</h2></div>
       <p class="section-sub">Сравниваем с известными оборонами и гибридами стратегий.</p>
     </div>
     <div class="table-scroll reveal">
@@ -329,11 +328,11 @@
   </div>
 </section>
 
-<!-- ==================== 05 ФУНКЦИОНАЛ ==================== -->
+<!-- ==================== 06 ФУНКЦИОНАЛ ==================== -->
 <section class="section" id="features">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">05</span><h2>Функционал игры</h2></div>
+      <div class="section-title"><span class="num">06</span><h2>Функционал игры</h2></div>
       <p class="section-sub">Что уже умеет «Киев: Зов князя» — всё ниже работает в текущей сборке.</p>
     </div>
     <div class="grid-3">
@@ -409,11 +408,11 @@
   </div>
 </section>
 
-<!-- ==================== 06 ЭТАПЫ ==================== -->
+<!-- ==================== 07 ЭТАПЫ ==================== -->
 <section class="section" id="stages">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">06</span><h2>Этапы работы</h2></div>
+      <div class="section-title"><span class="num">07</span><h2>Этапы работы</h2></div>
       <p class="section-sub">Четыре этапа уже позади — идёт полировка перед релизом.</p>
     </div>
     <div class="timeline">
@@ -614,17 +613,17 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   </div>
 </section>
 
-<!-- ==================== 07 ЦЕЛЬ И ЗАДАЧИ ==================== -->
+<!-- ==================== 08 ЦЕЛЬ И ЗАДАЧИ ==================== -->
 <section class="section band" id="goal">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">07</span><h2>Цель и задачи</h2></div>
+      <div class="section-title"><span class="num">08</span><h2>Цель и задачи</h2></div>
       <p class="section-sub">Игра уже играбельна — теперь доводим до релиза.</p>
     </div>
     <div class="goal-box reveal">
       <p class="role">ЦЕЛЬ ПРОЕКТА</p>
       <p>
-        На Ярмарке профессий 2026 показываем рабочий прототип, а к 15 февраля 2027 года
+        В 2026 году показываем рабочий прототип, а к 15 февраля 2027 года
         доводим «Киев: Зов князя» до публичной версии 1.0: релизная сборка Windows, трейлер,
         страница игры и исходники в открытом доступе.
       </p>
@@ -639,11 +638,11 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   </div>
 </section>
 
-<!-- ==================== 08 ЦА И СТЕЙКХОЛДЕРЫ ==================== -->
+<!-- ==================== 09 ЦА И СТЕЙКХОЛДЕРЫ ==================== -->
 <section class="section" id="audience">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">08</span><h2>Целевая аудитория</h2></div>
+      <div class="section-title"><span class="num">09</span><h2>Целевая аудитория</h2></div>
       <p class="section-sub">Кому полезен проект и кто в нём заинтересован — включая стейкхолдеров.</p>
     </div>
     <div class="grid-4">
@@ -670,7 +669,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
     </div>
     <div class="chip-row reveal">
       <span class="chip">КВАНТОРИУМ / СТУДИЯ — ПЛОЩАДКА И НАСТАВНИК</span>
-      <span class="chip">ЖЮРИ ЯРМАРКИ ПРОФЕССИЙ</span>
+      <span class="chip">ЖЮРИ КОНКУРСА</span>
       <span class="chip">СООБЩЕСТВО GODOT RU</span>
       <span class="chip">GITHUB: USMONI713/GAMEVECTOR</span>
       <span class="chip">БУДУЩИЕ УЧАСТНИКИ СТУДИИ</span>
@@ -678,11 +677,11 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   </div>
 </section>
 
-<!-- ==================== 09 ЭКОНОМИКА ==================== -->
+<!-- ==================== 10 ЭКОНОМИКА ==================== -->
 <section class="section band" id="economy">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">09</span><h2>Экономика проекта</h2></div>
+      <div class="section-title"><span class="num">10</span><h2>Экономика проекта</h2></div>
       <p class="section-sub">Весь наш стек — свободное ПО. Инвестируем только время.</p>
     </div>
     <div class="table-scroll reveal">
@@ -717,17 +716,83 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   </div>
 </section>
 
-<!-- ==================== 10 АРТЕФАКТЫ ==================== -->
+<!-- ==================== 11 КОМИКС ==================== -->
+<section class="section" id="comic">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-title"><span class="num">11</span><h2>Комикс</h2></div>
+      <p class="section-sub">Восемь кадров из жизни княжьего замка — скоро здесь появятся страницы комикса.</p>
+    </div>
+    <!-- СЛОТЫ: положите файлы в assets/img/comic/1.png — 8.png, подписи исчезнут сами -->
+    <div class="comic-grid">
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/1.png" alt="Комикс, кадр 1" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 1 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/2.png" alt="Комикс, кадр 2" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 2 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/3.png" alt="Комикс, кадр 3" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 3 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/4.png" alt="Комикс, кадр 4" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 4 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/5.png" alt="Комикс, кадр 5" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 5 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/6.png" alt="Комикс, кадр 6" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 6 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/7.png" alt="Комикс, кадр 7" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 7 — скоро</figcaption>
+      </figure>
+      <figure class="comic-slot reveal">
+        <img src="assets/img/comic/8.png" alt="Комикс, кадр 8" loading="lazy"
+             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
+             onload="this.closest('.comic-slot').classList.add('is-loaded')">
+        <figcaption class="comic-stub">Кадр 8 — скоро</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 12 АРТЕФАКТЫ ==================== -->
 <section class="section" id="artifacts">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">10</span><h2>Артефакты проекта</h2></div>
-      <p class="section-sub">Настоящие скриншоты и спрайты прямо из проекта. Нажми на картинку — откроется крупно.</p>
+      <div class="section-title"><span class="num">12</span><h2>Артефакты проекта</h2></div>
+      <p class="section-sub">Настоящие скриншоты и спрайты прямо из проекта. Нажми на карточку — откроется крупно; листать можно стрелками.</p>
     </div>
     <div class="art-grid">
       <figure class="art-card reveal">
         <div class="art-media is-zoom">
-          <img src="assets/img/screenshots/screenshot_game.png" alt="Скриншот игры: карта, замок и отряды" loading="lazy">
+          <img src="assets/img/screenshots/screenshot_game.png"
+               srcset="assets/img/screenshots/screenshot_game-640.webp 640w, assets/img/screenshots/screenshot_game-1280.webp 1280w"
+               data-small="assets/img/screenshots/screenshot_game-640.webp"
+               data-full="assets/img/screenshots/screenshot_game-1280.webp"
+               sizes="(max-width: 767px) 92vw, (max-width: 980px) 46vw, 360px"
+               width="1666" height="640" alt="Скриншот игры: карта, замок и отряды" loading="lazy" decoding="async">
         </div>
         <figcaption>Реальный скриншот: процедурная карта, замок и отряды</figcaption>
       </figure>
@@ -748,7 +813,12 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
       </figure>
       <figure class="art-card reveal">
         <div class="art-media is-zoom">
-          <img src="assets/img/screenshots/screenshot_siege.png" alt="Осада из игры: замок, защитники, враги и осадные башни" loading="lazy">
+          <img src="assets/img/screenshots/screenshot_siege.png"
+               srcset="assets/img/screenshots/screenshot_siege-640.webp 640w, assets/img/screenshots/screenshot_siege-1280.webp 1280w"
+               data-small="assets/img/screenshots/screenshot_siege-640.webp"
+               data-full="assets/img/screenshots/screenshot_siege-1280.webp"
+               sizes="(max-width: 767px) 92vw, (max-width: 980px) 46vw, 360px"
+               width="1732" height="924" alt="Осада из игры: замок, защитники, враги и осадные башни" loading="lazy" decoding="async">
         </div>
         <figcaption>Осада из игры: замок, защитники, враги и осадные башни</figcaption>
       </figure>
@@ -769,11 +839,11 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   </div>
 </section>
 
-<!-- ==================== 11 КОМАНДА ==================== -->
+<!-- ==================== 13 КОМАНДА ==================== -->
 <section class="section band" id="team">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">11</span><h2>Команда проекта</h2></div>
+      <div class="section-title"><span class="num">13</span><h2>Команда проекта</h2></div>
       <p class="section-sub">Нас трое — у каждого своя часть общего дела.</p>
     </div>
     <div class="grid-3">
@@ -799,11 +869,11 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   </div>
 </section>
 
-<!-- ==================== 12 ЗНАЧИМОСТЬ ==================== -->
+<!-- ==================== 14 ЗНАЧИМОСТЬ ==================== -->
 <section class="section" id="value">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-title"><span class="num">12</span><h2>Значимость для участников</h2></div>
+      <div class="section-title"><span class="num">14</span><h2>Значимость для участников</h2></div>
       <p class="section-sub">Чему мы научились, пока делали игру.</p>
     </div>
     <div class="grid-3">
@@ -855,7 +925,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
       </div>
       <div class="cta-art-wrap">
         <div class="castle-emblem-card" aria-hidden="false">
-          <img class="castle-emblem" src="assets/img/TestLogo.png" alt="Киев: Зов князя" width="180" height="180" loading="lazy">
+          <img class="castle-emblem" src="assets/img/logo-256.png" alt="Киев: Зов князя" width="180" height="180" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -871,7 +941,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
       <div>
         <h3>О ПРОЕКТЕ</h3>
         <p>«Киев: Зов князя» — пиксельная замковая оборона с RTS-командованием отрядами на Godot Engine
-        в сеттинге Древней Руси. Командный проект для Ярмарки профессий 2026.</p>
+        в сеттинге Древней Руси. Командный проект, 2026 год.</p>
       </div>
       <div>
         <h3>КОНТАКТЫ</h3>
@@ -889,7 +959,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
       </div>
     </div>
     <div class="footer-bottom">
-      <span>КИЕВ: ЗОВ КНЯЗЯ · Ярмарка профессий 2026 · Сделано на Godot Engine</span>
+      <span>КИЕВ: ЗОВ КНЯЗЯ · 2026 · Сделано на Godot Engine</span>
       <a class="to-top" href="#hero">НАВЕРХ ▲</a>
     </div>
   </div>
@@ -899,15 +969,28 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
 /* ================= Мобильное меню ================= */
 const burger = document.getElementById('burger');
 const navLinks = document.getElementById('navLinks');
-function closeMenu(){
-  navLinks.classList.remove('open');
-  burger.setAttribute('aria-expanded','false');
-}
-burger.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
+const navScrim = document.getElementById('navScrim');
+function setMenu(open){
+  navLinks.classList.toggle('open', open);
+  navScrim.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', String(open));
-});
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  burger.textContent = open ? '✕' : '☰';
+  document.body.classList.toggle('menu-open', open);
+  document.documentElement.classList.toggle('menu-open', open);
+}
+function closeMenu(){ setMenu(false); }
+burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navScrim.addEventListener('click', closeMenu);
 navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('click', e => {
+  if (!navLinks.classList.contains('open')) return;
+  if (e.target.closest('#navLinks') || e.target.closest('#burger')) return;
+  closeMenu();
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1120) closeMenu();
+}, {passive:true});
 
 /* ================= Появление блоков ================= */
 const io = new IntersectionObserver(entries => {
@@ -932,60 +1015,232 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 onScroll();
 
-/* ================= Лайтбокс ================= */
-const lb = document.createElement('div');
-lb.className = 'lightbox';
-lb.setAttribute('role','dialog');
-lb.setAttribute('aria-label','Увеличенное изображение');
-document.body.appendChild(lb);
-document.querySelectorAll('.art-media.is-zoom img').forEach(im => {
-  im.parentElement.addEventListener('click', () => {
-    const big = document.createElement('img');
-    big.src = im.src; big.alt = im.alt;
-    const hint = document.createElement('span');
-    hint.className = 'lightbox-hint';
-    hint.textContent = 'ESC или клик — закрыть';
-    lb.replaceChildren(big, hint);
-    lb.classList.add('open');
-    document.body.classList.add('modal-open');
-  });
-});
-function closeLightbox(){
-  lb.classList.remove('open');
-  document.body.classList.remove('modal-open');
-}
-lb.addEventListener('click', closeLightbox);
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  closeLightbox();
-  closeMenu();
-});
-
-/* ================= Вода: покадровая анимация как в игре ================= */
+/* ================= Лайтбокс артефактов ================= */
 (function(){
-  const river = document.getElementById('river');
-  if (!river) return;
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const frames = [0,1,2,3].map(f => 'assets/img/world/tile_river_f' + f + '.png');
-  frames.forEach(u => { const i = new Image(); i.src = u; });
-  let fi = 0, timer = null;
-  function play(){
-    if (timer || calm.matches) return;
-    timer = setInterval(() => {
-      fi = (fi + 1) % frames.length;
-      river.style.backgroundImage = 'url("' + frames[fi] + '")';
-    }, 300);
+  const grid = document.querySelector('.art-grid');
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll('.art-card')];
+  if (!cards.length) return;
+
+  const sources = cards.map(card => {
+    const cap = card.querySelector('figcaption');
+    return {
+      kind: 'art',
+      title: cap ? cap.textContent.trim() : 'Артефакт проекта',
+      img: card.querySelector('.art-media img'),
+      board: card.querySelector('.sprite-board')
+    };
+  });
+
+  // Кадры комикса попадают в ту же галерею, но только когда картинка реально загрузилась.
+  document.querySelectorAll('.comic-slot').forEach((slot, i) => {
+    const img = slot.querySelector('img');
+    if (!img) return;
+    const src = {
+      kind: 'comic',
+      title: img.alt || ('Комикс, кадр ' + (i + 1)),
+      img
+    };
+    sources.push(src);
+    const activate = () => {
+      if (slot.dataset.lightbox === '1') return;
+      slot.dataset.lightbox = '1';
+      slot.tabIndex = 0;
+      slot.setAttribute('role', 'button');
+      slot.setAttribute('aria-label', 'Открыть крупно: ' + src.title);
+      slot.addEventListener('click', () => openSource(src));
+      slot.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSource(src); }
+      });
+    };
+    if (img.complete && img.naturalWidth > 0) activate();
+    else img.addEventListener('load', activate);
+  });
+
+  let slides = sources.slice();
+
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role','dialog');
+  lb.setAttribute('aria-modal','true');
+  lb.setAttribute('aria-labelledby','lbTitle');
+  lb.setAttribute('aria-hidden','true');
+  lb.innerHTML =
+    '<button class="lb-btn lb-close" type="button" aria-label="Закрыть" title="Закрыть (Esc)">&#10005;</button>' +
+    '<figure class="lb-figure">' +
+      '<div class="lb-media"></div>' +
+      '<figcaption class="lb-caption"><span class="lb-title" id="lbTitle"></span></figcaption>' +
+      '<div class="lb-nav">' +
+        '<button class="lb-btn lb-prev" type="button" aria-label="Предыдущий артефакт" title="Влево (стрелка влево)">&#10094;</button>' +
+        '<span class="lb-count" aria-hidden="true"></span>' +
+        '<button class="lb-btn lb-next" type="button" aria-label="Следующий артефакт" title="Вправо (стрелка вправо)">&#10095;</button>' +
+      '</div>' +
+    '</figure>';
+  document.body.appendChild(lb);
+
+  const media = lb.querySelector('.lb-media');
+  const titleEl = lb.querySelector('.lb-title');
+  const countEl = lb.querySelector('.lb-count');
+  const prevBtn = lb.querySelector('.lb-prev');
+  const nextBtn = lb.querySelector('.lb-next');
+  const closeBtn = lb.querySelector('.lb-close');
+  let index = 0;
+  let isOpen = false;
+  let lastFocus = null;
+
+  const pad = n => String(n).padStart(2, '0');
+  const multi = () => slides.length > 1;
+  function availableSlides(){
+    return sources.filter(s => s.kind === 'art' || (s.img && s.img.naturalWidth > 0));
   }
-  function stop(){
-    clearInterval(timer);
-    timer = null;
-    river.style.backgroundImage = 'url("' + frames[0] + '")';
+
+  function render(i){
+    index = (i + slides.length) % slides.length;
+    const s = slides[index];
+    media.replaceChildren();
+    if (s.img) {
+      const im = document.createElement('img');
+      const full = s.img.dataset.full;
+      const small = s.img.dataset.small;
+      const ready = s.img.complete && s.img.naturalWidth > 0 && s.img.currentSrc;
+      im.src = window.innerWidth > 767
+        ? (full || ready || s.img.src)
+        : (ready || small || s.img.src);
+      im.alt = s.img.alt || s.title;
+      im.decoding = 'async';
+      im.draggable = false;
+      media.appendChild(im);
+    } else if (s.board) {
+      const board = s.board.cloneNode(true);
+      board.className = 'sprite-board lb-board';
+      media.appendChild(board);
+    }
+    titleEl.textContent = s.title;
+    countEl.textContent = pad(index + 1) + ' / ' + pad(slides.length);
+    prevBtn.hidden = nextBtn.hidden = !multi();
   }
-  play();
-  if (calm.addEventListener) calm.addEventListener('change', () => calm.matches ? stop() : play());
-  // не крутим кадры, когда вкладка не видна
-  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) && (timer = null) : play());
+
+  function lockScroll(){
+    const sw = window.innerWidth - document.documentElement.clientWidth;
+    if (sw > 0) document.body.style.paddingRight = sw + 'px';
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+  }
+  function unlockScroll(){
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+    document.body.style.paddingRight = '';
+  }
+
+  function open(i){
+    lastFocus = document.activeElement;
+    render(i);
+    isOpen = true;
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    lockScroll();
+    closeBtn.focus({ preventScroll: true });
+  }
+  function openSource(src){
+    slides = availableSlides();
+    const i = slides.indexOf(src);
+    if (i < 0) return;
+    open(i);
+  }
+  function close(){
+    if (!isOpen) return;
+    isOpen = false;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    unlockScroll();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function step(d){ if (multi()) render(index + d); }
+
+  cards.forEach((card, i) => {
+    const src = sources[i];
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Открыть крупно: ' + src.title);
+    card.addEventListener('click', () => openSource(src));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSource(src); }
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  // свайп на телефоне
+  let startX = null, startY = null;
+  lb.addEventListener('pointerdown', e => {
+    if (e.target.closest('.lb-btn')) { startX = null; return; }
+    startX = e.clientX; startY = e.clientY;
+  });
+  lb.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    startX = startY = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1);
+  });
+  lb.addEventListener('pointercancel', () => { startX = startY = null; });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (isOpen) { e.preventDefault(); close(); return; }
+      closeMenu();
+      return;
+    }
+    if (!isOpen) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'Tab') {
+      const items = [closeBtn, prevBtn, nextBtn].filter(b => !b.hidden);
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();
+
+/* ================= Пауза анимаций сцены вне экрана / в фоновой вкладке ================= */
+(function(){
+  const scene = document.querySelector('.hero-scene');
+  if (!scene) return;
+  let visible = true;
+  const sync = () => scene.classList.toggle('is-paused', document.hidden || !visible);
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      sync();
+    }, {threshold:0}).observe(scene);
+  }
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
+
+/* ================= Отряды на поле в hero-сцене ================= */
+document.querySelectorAll('.squad[data-unit]').forEach(squad => {
+  const count = parseInt(squad.dataset.count, 10) || 42;
+  const src = 'assets/img/characters/' + squad.dataset.unit + '.png';
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const img = new Image();
+    img.className = 'unit';
+    img.src = src;
+    img.alt = '';
+    img.decoding = 'async';
+    // своя фаза и свой ритм у каждого бойца: отряд «дышит», но не синхронно
+    const dur = 3.2 + Math.random() * 1.9;
+    img.style.animationDuration = dur.toFixed(2) + 's';
+    img.style.animationDelay = (-Math.random() * dur).toFixed(2) + 's';
+    frag.appendChild(img);
+  }
+  squad.appendChild(frag);
+});
 
 /* ================= Активный пункт меню ================= */
 const navById = new Map([...document.querySelectorAll('.nav-links a')].map(a => [a.getAttribute('href').slice(1), a]));
