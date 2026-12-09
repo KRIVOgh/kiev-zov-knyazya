@@ -66,14 +66,18 @@
 
   --pixel:'Press Start 2P','Courier New',monospace;
   --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  /* Крупный/акцентный текст: Inter вместо Press Start 2P. У Press Start 2P
+     кириллица нарисована кустарно (И, Й, Ё «пляшут»), а при 10–13 px буквы
+     слипаются. Inter — с полноценной кириллицей, ровными весами и кернингом. */
+  --display:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --mono:'Cascadia Mono','Consolas','Segoe UI Mono',ui-monospace,'Courier New',monospace;
   --code-bg:#171618;
 
-  --fs-h1:38px;
-  --fs-h1-sub:20px;
-  --fs-h2:20px;
-  --fs-h3:12px;
-  --fs-sub-h3:13px;
+  --fs-h1:44px;
+  --fs-h1-sub:22px;
+  --fs-h2:24px;
+  --fs-h3:14px;
+  --fs-sub-h3:15px;
   --fs-body:clamp(15px,1.05vw,16.5px);
   --fs-lead:clamp(16px,1.25vw,18px);
   --fs-table:15px;
@@ -91,6 +95,7 @@ body{
   background-size:64px 32px;
   color:var(--text);
   font-family:var(--sans);
+  font-synthesis:none;
   font-size:var(--fs-body);
   line-height:1.68;
   overflow-x:hidden;
@@ -117,8 +122,8 @@ img,svg,video{max-width:100%;display:block;image-rendering:pixelated}
 a{color:var(--gold);text-decoration:none}
 a:hover{color:var(--green-2)}
 p{text-wrap:pretty}
-h1,h2{font-family:var(--pixel);font-weight:400;line-height:1.4;letter-spacing:0}
-h3{font-family:var(--pixel);font-weight:400;font-size:var(--fs-h3);line-height:1.5;letter-spacing:0;text-transform:uppercase}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.25;letter-spacing:.005em;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:var(--fs-h3);line-height:1.45;letter-spacing:.015em;text-transform:uppercase}
 h1,h2,h3{overflow-wrap:break-word}
 
 .container{max-width:var(--wrap);margin:0 auto;padding:0 24px;width:100%}
@@ -182,8 +187,8 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 .brand:hover .brand-logo{transform:translateY(-1px) scale(1.05)}
 .brand-name{
   display:inline-flex;align-items:center;
-  font-family:var(--pixel);font-weight:400;font-size:13px;line-height:1.4;
-  letter-spacing:.02em;color:#C4C2C7;text-shadow:1px 1px 0 #18171A;white-space:nowrap;
+  font-family:var(--display);font-weight:800;font-size:14px;line-height:1.3;
+  letter-spacing:.01em;color:#C4C2C7;white-space:nowrap;
 }
 .nav-links{display:flex;gap:14px;align-items:center;list-style:none}
 .nav-links a{
@@ -266,28 +271,36 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .hero h1{
   font-size:var(--fs-h1);
-  line-height:1.2;
+  line-height:1;
   color:#4e9040;
   letter-spacing:0;
-  text-shadow:3px 3px 0 #18171A;
 }
 .hero h1 .title-main{
   display:inline-block;
-  background:linear-gradient(180deg,#A2E28F 0%, var(--green-hi) 35%, var(--grass-3) 100%);
+  /* Главное слово — настоящий пиксельный шрифт игры: на 44 px его кириллица
+     читается чисто (проблемы были на 10–13 px), а крупные пиксели дают
+     тот самый «логотипный» вид. */
+  font-family:var(--pixel);
+  font-weight:400;
+  line-height:1;
+  letter-spacing:.01em;
+  background:linear-gradient(180deg,#C9F5BB 0%, #A2E28F 28%, var(--green-hi) 62%, var(--grass-3) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(3px 3px 0 #18171A);
+  filter:drop-shadow(.09em .09em 0 #18171A) drop-shadow(0 0 .4em rgba(116,196,98,.28));
   text-shadow:none;
 }
 .hero h1 small{
   display:block;
-  font-family:var(--pixel);
-  font-weight:400;
+  font-family:var(--display);
+  font-weight:800;
   font-size:var(--fs-h1-sub);
-  line-height:1.4;
-  letter-spacing:.08em;
-  margin-top:12px;
-  color:#C4C2C7;
-  text-shadow:2px 2px 0px #18171A;
+  line-height:1.2;
+  letter-spacing:.05em;
+  margin-top:6px;
+  /* Вторая строка названия — тот же фирменный зелёный, чуть светлее,
+     с лёгкой пиксельной тенью: обе строки читаются как одно имя игры. */
+  color:#8CD479;
+  text-shadow:.09em .09em 0 #18171A;
 }
 .hero-sub{
   font-family:var(--sans);
@@ -322,13 +335,12 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 /* Кнопки в стиле игры */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;
-  letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;
+  letter-spacing:.05em;text-transform:uppercase;
   text-align:center;text-decoration:none;white-space:nowrap;
   padding:12px 18px;
   min-height:46px;
   color:#EAE9EE;
-  text-shadow:1px 1px 0 #18171A;
   background:linear-gradient(180deg,#4B4A51,#3B3A40);
   border-top:2px solid #908e92;
   border-left:2px solid #908e92;
@@ -348,21 +360,21 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 }
 .btn:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #4B4A51, 0 1px 0 #18171A}
 .btn-primary{
-  color:#fff;text-shadow:2px 2px 0 var(--green-deep);
+  color:#fff;
   background:linear-gradient(180deg,var(--green-hi) 0%, var(--grass-3) 55%, #3f7a34 100%);
   border-top-color:#A2E28F;border-left-color:#A2E28F;
   border-right-color:var(--green-deep);border-bottom-color:var(--green-deep);
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.28), 0 4px 0 #18171A;
 }
 .btn-primary:hover{
-  color:#fff;text-shadow:2px 2px 0 var(--green-deep);
+  color:#fff;
   background:linear-gradient(180deg,#A2E28F 0%, var(--green-hi) 55%, var(--grass-3) 100%);
   border-top-color:#c7f3b9;border-left-color:#c7f3b9;
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.4), 0 6px 0 #18171A, 0 0 20px rgba(116,196,98,.45);
   filter:none;
 }
 .btn-ghost{
-  color:#e8dcc8;text-shadow:1px 1px 0 #422614;
+  color:#e8dcc8;
   background:linear-gradient(180deg,#7a4a2b,#6E4226 55%, #5a351f 100%);
   border-top-color:#945B36;border-left-color:#945B36;
   border-right-color:#422614;border-bottom-color:#422614;
@@ -602,9 +614,8 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   position:relative;
 }
 .section-title h2{
-  font-size:var(--fs-h2);line-height:1.4;color:#C4C2C7;
-  letter-spacing:0;
-  text-shadow:2px 2px 0px #18171A;
+  font-size:var(--fs-h2);line-height:1.35;color:#C4C2C7;
+  letter-spacing:.005em;
 }
 .section-sub{
   color:var(--text-2);font-size:var(--fs-lead);line-height:1.6;
@@ -647,11 +658,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 .card:hover::before{opacity:1}
 .card h3{
   font-size:var(--fs-h3);
-  line-height:1.5;
+  line-height:1.45;
   color:#EAE9EE;
   margin-bottom:11px;
-  letter-spacing:0;
-  text-shadow:2px 2px 0px #18171A;
+  letter-spacing:.015em;
 }
 .card p{color:var(--text-2);font-size:var(--fs-body);line-height:1.65}
 .card-ico{
@@ -673,7 +683,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   filter:drop-shadow(0 2px 0 rgba(0,0,0,.5));
 }
 .grid-4 .card{padding:22px 18px}
-.grid-4 .card h3{font-size:11px;line-height:1.5;min-height:0}
+.grid-4 .card h3{font-size:13px;line-height:1.45;min-height:0}
 .grid-4 .card-ico{width:46px;height:46px;margin-bottom:14px}
 .grid-4 .card-ico img{width:34px;height:34px}
 
@@ -696,10 +706,9 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   padding:30px 30px 32px;
 }
 .idea-card h3{
-  font-family:var(--pixel);font-weight:400;
-  font-size:13px;line-height:1.5;letter-spacing:0;
+  font-family:var(--display);font-weight:700;
+  font-size:15px;line-height:1.45;letter-spacing:.015em;
   color:#EAE9EE;margin-bottom:16px;
-  text-shadow:2px 2px 0px #18171A;
 }
 .idea-card p{color:#EAE9EE;font-size:var(--fs-body);line-height:1.66;text-shadow:none}
 .idea-card p b{color:#C4C2C7}
@@ -789,8 +798,8 @@ tbody tr:hover td.win{background:rgba(144,142,146,.1)}
 .subblock{margin-top:40px}
 .subblock h3{
   display:flex;align-items:center;gap:12px;
-  font-family:var(--pixel);font-weight:400;
-  font-size:var(--fs-sub-h3);line-height:1.5;letter-spacing:0;
+  font-family:var(--display);font-weight:700;
+  font-size:var(--fs-sub-h3);line-height:1.45;letter-spacing:.015em;
   color:var(--text);margin-bottom:16px;
 }
 .subblock h3::before{
@@ -823,9 +832,8 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
   padding:30px 32px;margin-bottom:34px;
 }
 .goal-box .role{
-  font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;
-  color:var(--green-hi);margin-bottom:16px;letter-spacing:0;text-transform:uppercase;
-  text-shadow:1px 1px 0 #18171A;
+  font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;
+  color:var(--green-hi);margin-bottom:16px;letter-spacing:.05em;text-transform:uppercase;
 }
 .goal-box p{font-size:var(--fs-body);line-height:1.68;color:#EAE9EE;text-shadow:none}
 .goal-box p b{color:#C4C2C7}
@@ -857,20 +865,19 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 }
 .stage.done::before{background:var(--green);box-shadow:0 0 0 3px var(--bg),0 0 14px rgba(144,142,146,.5)}
 /* Активный этап: тот же внешний габарит 18×18, что у зелёных маркеров (14px + рамка 2px),
-   та же ось (left:-38px компенсирует border-left:2px) и тот же верх (top:8px). */
+   та же ось (left:-36px) и тот же верх (top:8px). */
 .stage.current::before{
-  left:-38px;top:8px;width:14px;height:14px;
+  left:-36px;top:8px;width:14px;height:14px;
   background:#e01f1f;border:2px solid #fff;
   box-shadow:0 0 0 3px var(--bg),0 0 10px rgba(224,60,60,.75);
   animation:pulse 1.8s ease-in-out infinite;
 }
 .stage .when{
-  display:inline-flex;align-items:center;font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;
-  letter-spacing:0;color:#EAE9EE;
+  display:inline-flex;align-items:center;font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;
+  letter-spacing:.04em;color:#EAE9EE;
   border:2px solid var(--stone-6);border-top-color:var(--green-hi);border-left-color:var(--green-hi);
   background:#35343A;
   padding:4px 8px;margin-bottom:12px;
-  text-shadow:1px 1px 0 #18171A;
 }
 .stage.current .when{color:var(--green-hi);border-color:rgba(116,196,98,.5);background:rgba(116,196,98,.1);border-top-color:var(--green-hi);border-left-color:var(--green-hi)}
 .stage h3{font-size:var(--fs-h3);color:var(--text);margin-bottom:7px}
@@ -900,8 +907,8 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 .code-spoiler[open] > .code-sum{border-bottom-color:var(--green-deep);background:#35343A}
 .cs-kicker{
   display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--pixel);font-weight:400;font-size:10px;line-height:1.5;letter-spacing:0;text-transform:uppercase;
-  color:var(--green-hi);text-shadow:1px 1px 0 #18171A;
+  font-family:var(--display);font-weight:700;font-size:11px;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--green-hi);
 }
 .cs-arrow{display:inline-block;transition:transform .2s}
 .code-spoiler[open] .cs-arrow{transform:rotate(180deg)}
@@ -932,8 +939,8 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 }
 .code-copy{
   flex:none;cursor:pointer;min-height:44px;
-  font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:0;text-transform:uppercase;
-  color:#EAE9EE;text-shadow:1px 1px 0 #18171A;
+  font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;
+  color:#EAE9EE;
   background:linear-gradient(180deg,#4B4A51,#3B3A40);
   border:2px solid var(--stone-2);
   border-right-color:var(--stone-6);border-bottom-color:var(--stone-6);
@@ -968,8 +975,8 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 }
 .code-note b{
   display:block;
-  font-family:var(--pixel);font-weight:400;font-size:10px;line-height:1.5;letter-spacing:0;text-transform:uppercase;
-  color:var(--green-hi);text-shadow:1px 1px 0 #18171A;
+  font-family:var(--display);font-weight:700;font-size:11px;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--green-hi);
   margin-bottom:8px;
 }
 .code-note p{font-family:var(--sans);font-size:14px;line-height:1.65;color:var(--text-2)}
@@ -1048,8 +1055,8 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
   position:absolute;inset:0;z-index:1;
   display:flex;align-items:center;justify-content:center;text-align:center;
   padding:18px;
-  font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.6;letter-spacing:0;text-transform:uppercase;
-  color:var(--green-hi);text-shadow:2px 2px 0 #18171A;
+  font-family:var(--display);font-weight:700;font-size:12px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--green-hi);
   background:
     radial-gradient(220px 160px at 50% 40%,rgba(43,84,34,.5),transparent 72%),
     var(--code-bg);
@@ -1085,9 +1092,9 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
   padding:26px 32px;margin-top:26px;
 }
 .eco-total b{
-  font-family:var(--pixel);font-weight:400;
-  font-size:14px;line-height:1.5;letter-spacing:0;
-  color:#D9B45B;flex:none;text-shadow:2px 2px 0px #18171A;white-space:nowrap;
+  font-family:var(--display);font-weight:800;
+  font-size:15px;line-height:1.5;letter-spacing:.02em;
+  color:#D9B45B;flex:none;white-space:nowrap;
 }
 .eco-total .cur{letter-spacing:.04em}
 .eco-total span{color:#EAE9EE;font-size:var(--fs-body);flex:1 1 380px;text-shadow:none}
@@ -1146,7 +1153,7 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 .sprite-board{
   position:absolute;inset:0;
   background:url(../img/world/tile_grass.png) repeat;background-size:64px 64px;
-  padding:10px 8px;
+  padding:10px 4px;
   display:grid;grid-template-columns:repeat(4,1fr);
   gap:6px 4px;align-content:center;justify-items:center;
   overflow:hidden;
@@ -1158,11 +1165,10 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 }
 .sprite-cell span{
   display:block;margin-top:3px;
-  font-family:var(--sans);font-weight:600;font-size:11px;line-height:1.4;
+  font-family:var(--sans);font-weight:600;font-size:10px;line-height:1.4;
   color:#EAE9EE;
   background:rgba(12,13,15,.88);border:1px solid rgba(116,196,98,.3);
-  padding:2px 1px;
-  text-shadow:1px 1px 0 #000;
+  padding:2px 0;
   white-space:normal;overflow-wrap:break-word;
 }
 .demo-note{
@@ -1178,9 +1184,8 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 }
 .demo-note > div{flex:1 1 400px;min-width:0}
 .demo-note b{
-  display:block;font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;
-  color:var(--green-hi);margin-bottom:9px;letter-spacing:0;text-transform:uppercase;
-  text-shadow:1px 1px 0 #18171A;
+  display:block;font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;
+  color:var(--green-hi);margin-bottom:9px;letter-spacing:.04em;text-transform:uppercase;
 }
 .demo-note p{color:var(--text-2);font-size:var(--fs-body)}
 .links-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;justify-content:center}
@@ -1244,7 +1249,7 @@ p.role{
 }
 .cta-copy{min-width:0}
 .cta h2{
-  font-size:20px;line-height:1.4;
+  font-size:24px;line-height:1.3;
   color:var(--text);margin-bottom:14px;
 }
 .cta p{color:var(--text-2);font-size:var(--fs-lead);max-width:46ch;margin:0 0 28px}
@@ -1294,8 +1299,8 @@ footer::before{
 }
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:38px;margin-bottom:40px}
 .footer-grid h3{
-  font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;
-  letter-spacing:0;color:var(--green-hi);margin-bottom:18px;text-transform:uppercase;
+  font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;
+  letter-spacing:.04em;color:var(--green-hi);margin-bottom:18px;text-transform:uppercase;
 }
 .footer-grid h3::before{content:'> ';color:var(--green-hi)}
 .footer-grid p,.footer-grid li{color:#EAE9EE;font-size:14.5px;line-height:1.7}
@@ -1305,8 +1310,8 @@ footer::before{
 .footer-grid a:hover{color:var(--gold)}
 .gh-foot{
   display:inline-flex;align-items:center;gap:10px;margin-top:4px;min-height:44px;
-  font-family:var(--pixel);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:0;text-transform:uppercase;
-  color:var(--green-hi);text-shadow:1px 1px 0 rgba(0,0,0,.85);
+  font-family:var(--display);font-weight:700;font-size:12px;line-height:1.5;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--green-hi);
 }
 .gh-foot svg{width:24px;height:24px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.7))}
 .gh-foot:hover{color:var(--green-2)}
@@ -1523,11 +1528,11 @@ html.modal-open,body.modal-open{overflow:hidden}
   .section{padding:56px 0}
   .hero{padding-top:calc(var(--nav-h) + 34px)}
   .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
-  .grid-4 .card h3{font-size:11px}
+  .grid-4 .card h3{font-size:13px}
   .footer-grid{grid-template-columns:1fr;gap:28px}
   .section-head{margin-bottom:34px}
   .section-title{gap:12px}
-  .section-title h2{font-size:clamp(16px,4.8vw,20px)}
+  .section-title h2{font-size:clamp(18px,5vw,24px)}
   .section-sub{padding-left:52px}
   .history-card{padding:22px 18px}
   .history-tags{gap:8px;margin-top:20px}
@@ -1536,8 +1541,8 @@ html.modal-open,body.modal-open{overflow:hidden}
   .comic-stub{font-size:10px;padding:10px}
   .comic-slot::after{inset:7px}
   .stage h3{font-size:11px}
-  .hero h1{font-size:clamp(30px,8.6vw,38px);letter-spacing:0}
-  .hero h1 small{letter-spacing:.08em;font-size:clamp(15px,4.6vw,20px);line-height:1.4;margin-top:10px}
+  .hero h1{font-size:clamp(31px,8.8vw,44px);letter-spacing:0}
+  .hero h1 small{letter-spacing:.08em;font-size:clamp(15px,4.6vw,20px);line-height:1.2;margin-top:4px}
   .hero-sub{font-size:11px;line-height:1.5;letter-spacing:.04em}
   .hero-desc{font-size:15.5px}
   .hero-badge{font-size:10px;padding:8px 11px;line-height:1.2;letter-spacing:.02em}
@@ -1551,13 +1556,13 @@ html.modal-open,body.modal-open{overflow:hidden}
   .art-card{flex-direction:column}
   .art-media{flex:none;aspect-ratio:16/10}
   .art-card figcaption{text-align:center;padding:12px 6px 4px}
-  .sprite-cell span{font-size:6px}
+  .sprite-cell span{font-size:clamp(9px,2.6vw,11px)}
   .table-scroll::after{display:block}
   table{min-width:640px}
   table.small{min-width:400px}
   .demo-note{padding:20px;gap:16px}
   .demo-note .btn{flex:1 1 100%;white-space:normal;line-height:1.5;min-height:48px}
-  .cta h2{font-size:clamp(17px,4.9vw,20px)}
+  .cta h2{font-size:clamp(19px,5vw,24px)}
   .cta-btns .btn{flex:1 1 100%;min-height:48px}
   .code-copy{min-height:44px;padding:8px 12px}
   .footer-grid a,.gh-foot,.to-top{min-height:44px}
@@ -1573,10 +1578,18 @@ html.modal-open,body.modal-open{overflow:hidden}
 }
 @media (max-width:420px){
   .brand-name{display:none}
+  /* 8 юнитов в 3 колонки: подписи «АРБАЛЕТЧИК»/«ТЯЖЁЛАЯ КОННИЦА»
+     не рвутся посередине слова, как в 4 узких колонках */
+  .sprite-board{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:360px){
   .hero-scene{--unit:26px}
   .squad{grid-auto-rows:calc(var(--unit) * .46)}
+}
+/* 320 px: в трёх колонках подписи чуть мельче, чтобы не рвать слова */
+@media (max-width:330px){
+  .sprite-cell span{font-size:8px}
+  .sprite-cell img{height:20px}
 }
 
 /* economy price accent */
