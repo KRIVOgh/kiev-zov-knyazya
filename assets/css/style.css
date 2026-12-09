@@ -893,9 +893,9 @@ table.small th:first-child,table.small td:first-child{padding-left:16px}
 /* Активный этап: тот же внешний габарит 18×18, что у зелёных маркеров (14px + рамка 2px),
    та же ось (left:-36px) и тот же верх (top:8px). */
 .stage.current::before{
-  left:-36px;top:8px;width:14px;height:14px;
-  background:#e01f1f;border:2px solid #fff;
-  box-shadow:0 0 0 3px var(--bg),0 0 10px rgba(224,60,60,.75);
+  left:-34px;top:8px;width:12px;height:12px;
+  background:#e01f1f;border:3px solid #8f1a1a;
+  box-shadow:0 0 0 3px var(--bg),0 0 10px rgba(224,60,60,.45);
   animation:pulse 1.8s ease-in-out infinite;
 }
 .stage .when{

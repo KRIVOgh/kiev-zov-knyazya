@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2A292E">
 <link rel="icon" type="image/png" href="assets/img/logo-128.png">
 <link rel="stylesheet" href="assets/css/fonts.css?v=47">
-<link rel="stylesheet" href="assets/css/style.css?v=145">
+<link rel="stylesheet" href="assets/css/style.css?v=147">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -119,7 +119,7 @@
         <p>
           Один большой замок князя стоит в центре процедурно сгенерированной карты: кольцо стен
           17×13, донжон, восемь башен, ворота на юге. Враг атакует волнами под командованием
-          генералов с именами и историческими тактиками. Убьёшь знаменосца — войско бьёт врассыпную.
+          умным ИИ-противником: он анализирует состав твоей армии, нанимает контр-юниты, строит осадные машины и ведёт штурм стен и ворот.
         </p>
         <p>
           Экономика живая: гарнизон ест во время осады, и голод ослабляет бойцов; обозы с
@@ -217,7 +217,7 @@
         <div class="rel-num">3</div>
         <div>
           <h3>Живая история в механике</h3>
-          <p>Генералы применяют реальные приёмы средневековых осад: эскаладу, сапу (подкоп), ложное отступление, блокаду. Игра превращает военную историю в интерактивный урок.</p>
+          <p>ИИ противника подбирает состав войск и осадных машин под ситуацию, меняет поведение в бою и по-разному давит на оборону. Это превращает защиту замка в живую тактическую игру.</p>
         </div>
       </div>
     </div>
@@ -342,7 +342,7 @@
       <article class="card reveal">
         <div class="card-ico"><img src="assets/img/characters/u_swordsman.png" alt="" loading="lazy"></div>
         <h3>RTS-командование отрядами</h3>
-        <p>Выделение кликом и рамкой, двойной клик — все того же типа. 8 строёв: шеренга, прямоугольник, квадрат, кольцо, ромб, треугольник, стена щитов и полое кольцо. 8 команд в HUD: держать позицию, поиск и уничтожение, держать дистанцию, плотный строй, растянуться, на стены, сойти со стен, ворота.</p>
+        <p>Выделение кликом и рамкой, двойной клик — все того же типа. Управление отрядом через HUD: держать позицию, поиск и уничтожение, держать дистанцию, плотный строй, растянуться, на стены, сойти со стен, ворота.</p>
       </article>
       <article class="card reveal">
         <div class="card-ico"><img src="assets/img/world/gate.png" alt="" loading="lazy"></div>
@@ -356,8 +356,8 @@
       </article>
       <article class="card reveal">
         <div class="card-ico"><img src="assets/img/characters/e_militia.png" alt="" loading="lazy"></div>
-        <h3>Генералы с тактиками</h3>
-        <p>12 имён (Мстислав Тёмный, Веларь Железный…), 7 тактик: эскалада, «черепаха», блокада, подкоп, ложное отступление… Убей знаменосца — войско бьёт врассыпную. ИИ нанимает контр-юниты под состав твоей армии.</p>
+        <h3>Умный ИИ врага</h3>
+        <p>ИИ анализирует состав твоей армии, нанимает контр-юниты и подбирает ответ под твои силы. Он строит осадные машины (тараны, катапульты, требушеты) и распределяет войска для штурма стен и ворот.</p>
       </article>
       <article class="card reveal">
         <div class="card-ico"><img src="assets/img/characters/u_cart.png" alt="" loading="lazy"></div>
@@ -491,28 +491,26 @@
       <div class="stage done reveal">
         <span class="when">✓ ГОТОВО · ПРОТИВНИК</span>
         <h3>3. ИИ врага и процедурный мир</h3>
-        <p>ИИ-директор с бюджетами волн, 12 генералов и 7 тактик, контр-адаптация под армию игрока. Мир: 8 подсистем генерации (рельеф, реки, замки, города, леса, дороги, декор, валидатор).</p>
+        <p>ИИ противника с бюджетом войны: анализирует состав армии игрока, нанимает контр-юниты, строит осадные машины и ведёт штурм замка. Поведение генерала переключается по состояниям (ожидание, наступление, отступление, ложное отступление) в зависимости от ситуации в бою.</p>
 
         <details class="code-spoiler">
           <summary class="code-sum">
-            <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
-            <span class="cs-title">Код: ИИ полководца — смена тактик, построений и реакция на потери</span>
+            <span class="cs-kicker">Показать код для жюри <span class="cs-arrow" aria-hidden="true">▼</span></span>
+            <span class="cs-title">ИИ: как работает — анализ угрозы, выбор поведения и реакция на бой</span>
           </summary>
           <div class="code-spoiler-body">
             <div class="code-file">
               <div class="code-file-head">
-                <span class="code-path">ИИ полководца: смена тактик, построений и реакция на потери</span>
-                <button class="code-copy" type="button">Копировать</button>
+                <span class="code-path">ИИ: анализ угрозы, выбор поведения и реакция на бой</span>
+                <button class="code-copy" type="button">Скопировать</button>
               </div>
               <pre class="code-body" data-lang="gdscript"><code>enum State { SPAWNING, IDLE, AGGRESSIVE, RETREAT, FEIGNED_RETREAT }
 var current_state: State = State.SPAWNING
-var formation: String = "cuneus"
 var aggro_range: float = 85.0
 var retreat_threshold: float = 0.30
 
 func _ready():
     subscribe_to_signals()
-    set_initial_formation()
 
 func subscribe_to_signals():
     var director = get_node("/root/AIDirector")
@@ -520,32 +518,50 @@ func subscribe_to_signals():
     director.wave_cleared.connect(_on_wave_cleared)
 
 func _on_warning(warning_type: String):
+    # Реакция на состав и силу армии игрока
     if warning_type == "player_strong":
         switch_to_state(State.RETREAT)
-        formation = "testudo"
     elif warning_type == "player_weak":
         switch_to_state(State.AGGRESSIVE)
-        formation = "cuneus"
 
-func _on_unit_death(killed_unit):
-    if killed_unit.is_banner_carrier:
-        trigger_banner_loss_protocol()
-
-func trigger_banner_loss_protocol():
-    current_state = State.RETREAT
-    formation = "orbis"
-    get_node("/root/AIDirector").emit_signal("general_retreat")
+func _evaluate_battle():
+    var my_strength = calc_army_strength(my_units)
+    var enemy_strength = calc_army_strength(get_player_units())
+    if enemy_strength > my_strength * 1.4:
+        switch_to_state(State.RETREAT)
+    elif my_strength > enemy_strength * 1.2:
+        switch_to_state(State.AGGRESSIVE)
 
 func switch_to_state(new_state: State):
     current_state = new_state
-    match new_state:
-        State.AGGRESSIVE: formation = "cuneus"
-        State.FEIGNED_RETREAT: formation = "testudo"
-        State.RETREAT: formation = "orbis"</code></pre>
+    if new_state == State.AGGRESSIVE:
+        charge_target(get_enemy_castle())
+    elif new_state == State.RETREAT:
+        fall_back_to(get_safe_point())
+    elif new_state == State.FEIGNED_RETREAT:
+        fake_retreat_then_counterattack()</code></pre>
             </div>
-            <div class="code-note">
-              <b>Пояснение для жюри</b>
-              <p>Фрагмент демонстрирует собственный конечный автомат вражеского генерала. ИИ переключается между 5 состояниями и историческими построениями («клин», «черепаха», «круг»), реагирует на сигналы ИИ-директора об оценке сил игрока и запускает протокол отступления при гибели знаменосца.</p>
+            <div class="code-explain">
+              <p class="explain-title">Что делает этот код</p>
+              <p>Вражеский ИИ построен как автомат состояний генерала. Он переключается между режимами поведения (появление, ожидание, наступление, отступление, ложное отступление), реагирует на соотношение сил в бою и принимает решения о давлении на замок или отходе.</p>
+              <div class="explain-cols">
+                <div class="explain-card">
+                  <p class="explain-card-title">Состояния и поведение</p>
+                  <ul>
+                    <li><b>Пять состояний</b> — от появления отряда до атаки, отхода и ложного отступления.</li>
+                    <li><b>Оценка сил</b> — ИИ сравнивает свою армию с силами игрока и выбирает безопасное решение.</li>
+                    <li><b>Реакция на бой</b> — при перевесе игрока генерал отступает, при своём преимуществе ведёт войска в атаку.</li>
+                  </ul>
+                </div>
+                <div class="explain-card">
+                  <p class="explain-card-title">Логика решений</p>
+                  <ul>
+                    <li><b>Сигналы директора</b> — ИИ получает подсказки о силе игрока и меняет поведение.</li>
+                    <li><b>Контр-давление</b> — при слабой обороне противник активнее идёт на штурм.</li>
+                    <li><b>Отход и перегруппировка</b> — при угрозе потерь генерал уводит отряд и перестраивает атаку.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </details>
@@ -633,7 +649,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
     </div>
     <ol class="tasks">
       <li class="reveal"><p><b>Дорисовать спрайты v2</b> — прижатие щитов в строю, больше кадров анимации, отдельные спрайты знамени и чемпиона.</p></li>
-      <li class="reveal"><p><b>Доделать правила баланса</b> — укрытие за стеной, игнор брони осадными машинами, урон подкопа из данных.</p></li>
+      <li class="reveal"><p><b>Улучшить правила ближнего боя</b> — взятие на стенах, урон осадных действий по данным, урон стрелков по защите.</p></li>
       <li class="reveal"><p><b>Вынести управление в настройки</b> — переназначение клавиш игроком вместо захардкоженных.</p></li>
       <li class="reveal"><p><b>Отбалансировать 4 сложности</b> — от обучающей (0.75) до экстремальной (1.75), плейтесты с игроками студии.</p></li>
       <li class="reveal"><p><b>Собрать релиз</b> — сборка Windows, трейлер и публикация исходников на GitHub.</p></li>
@@ -694,7 +710,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
         </thead>
         <tbody>
           <tr><td><b>Godot 4.7</b></td><td>Игровой движок (лицензия MIT)</td><td>0 ₽</td></tr>
-          <tr><td><b>Krita / GIMP</b></td><td>Правка спрайтов, фон меню</td><td>0 ₽</td></tr>
+          <tr><td><b>Python-генератор пиксельных спрайтов / GIMP</b></td><td>Генерация пиксельных спрайтов и текстур</td><td>0 ₽</td></tr>
           <tr><td><b>LMMS</b></td><td>Музыка и звуковые эффекты</td><td>0 ₽</td></tr>
           <tr><td><b>VS Code / редактор Godot</b></td><td>Код и сцены</td><td>0 ₽</td></tr>
           <tr><td><b>Компьютер</b></td><td>Домашний / школьный</td><td>0 ₽</td></tr>
