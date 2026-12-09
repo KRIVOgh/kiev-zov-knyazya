@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2A292E">
 <link rel="icon" type="image/png" href="assets/img/logo-128.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=42">
-<link rel="stylesheet" href="assets/css/style.css?v=123">
+<link rel="stylesheet" href="assets/css/fonts.css?v=47">
+<link rel="stylesheet" href="assets/css/style.css?v=145">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -95,7 +95,8 @@
 
     <div class="hero-stats">
       <div class="stat"><b>8</b><span>типов юнитов</span></div>
-      <div class="stat"><b>5–<span class="inf">∞</span></b><span>волн до победы</span></div>
+      <div class="stat"><b>5&ndash;<span class="inf" aria-label="бесконечность"><svg class="inf-icon" viewBox="0 0 9 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="0" width="2" height="1" fill="currentColor"/><rect x="6" y="0" width="2" height="1" fill="currentColor"/><rect x="0" y="1" width="1" height="3" fill="currentColor"/><rect x="3" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="8" y="1" width="1" height="3" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="3" width="1" height="1" fill="currentColor"/><rect x="5" y="3" width="1" height="1" fill="currentColor"/><rect x="1" y="4" width="2" height="1" fill="currentColor"/><rect x="6" y="4" width="2" height="1" fill="currentColor"/></svg></span></b><span>волн до победы</span></div>
+      <div class="stat"><b>3</b><span>размера карт</span></div>
     </div>
   </div>
 </section>
@@ -124,7 +125,9 @@
           Экономика живая: гарнизон ест во время осады, и голод ослабляет бойцов; обозы с
           продовольствием нужно охранять — враг их перехватывает. Между волнами собирается
           военный совет: улучшения, наём колонн подкрепления, закупка припасов.
-          Победа — выдержать 10 волн (в меню: 5 / 7 / 10 / без лимита).
+          Перед стартом в меню настраивается партия: размер карты (Малая, Средняя или Большая)
+          и длительность — 5, 7, 10 волн или «Без лимита» (бесконечное выживание). Победа — выдержать
+          выбранное число волн; в режиме «Без лимита» цель — продержаться как можно дольше.
         </p>
       </div>
       <aside class="idea-card reveal">
@@ -344,11 +347,11 @@
       <article class="card reveal">
         <div class="card-ico"><img src="assets/img/world/gate.png" alt="" loading="lazy"></div>
         <h3>Замок и осада</h3>
-        <p>Кольцо стен 17×13, донжон, 8 башен, ворота на юге (G — открыть/закрыть). Вражья пехота лезет на стены через башни; гарнизон наверху бьёт на 30% дальше и получает блок 45%.</p>
+        <p>Замок стен 17×13 с башнями и воротами, ров, 8 проёмов, мост на юге (G — поднять/опустить). Перед игрой выбирается размер карты — Малая, Средняя или Большая. Вражеские осады ломают стены через башни; лучники стреляют вверх на 30% дальше и попадают сквозь 45%.</p>
       </article>
       <article class="card reveal">
         <div class="card-ico"><img src="assets/img/characters/u_spearman.png" alt="" loading="lazy"></div>
-        <h3>15 типов юнитов</h3>
+        <h3>8 типов юнитов</h3>
         <p>От ополчения до тяжёлой конницы. Классы брони, пробитие, конный заряд, копья ×2.5 против конницы. Осадные машины врага: таран, катапульта и требушет бьют по прочности замка напрямую.</p>
       </article>
       <article class="card reveal">
@@ -424,17 +427,17 @@
       <div class="stage done reveal">
         <span class="when">✓ ГОТОВО · АРМИЯ</span>
         <h3>2. Замок и юниты</h3>
-        <p>Кольцо стен 17×13 с башнями и воротами, 15 типов юнитов, классы брони, модель урона с блоком и пробитием, конный заряд, копья против конницы.</p>
+        <p>Кольцо стен 17×13 с башнями и воротами, 8 типов юнитов, классы брони, модель урона с блоком и пробитием, конный заряд, копья против конницы.</p>
 
         <details class="code-spoiler">
           <summary class="code-sum">
             <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
-            <span class="cs-title">Код: Система брони и расчёт урона (unit_balance.json + GDScript)</span>
+            <span class="cs-title">Код: баланс юнитов, классы брони и коэффициенты урона</span>
           </summary>
           <div class="code-spoiler-body">
             <div class="code-file">
               <div class="code-file-head">
-                <span class="code-path">товер-дефенс/data/unit_balance.json<span class="code-meta">строки 1–200 · 35 строк данных</span></span>
+                <span class="code-path">Баланс юнитов, классы брони и коэффициенты урона</span>
                 <button class="code-copy" type="button">Копировать</button>
               </div>
               <pre class="code-body" data-lang="json"><code>{
@@ -455,7 +458,7 @@
             </div>
             <div class="code-file">
               <div class="code-file-head">
-                <span class="code-path">GDScript · функция calculate_damage()<span class="code-meta">22 строки формулы урона</span></span>
+                <span class="code-path">Боевая механика: расчёт урона с учётом брони и контр-классов</span>
                 <button class="code-copy" type="button">Копировать</button>
               </div>
               <pre class="code-body" data-lang="gdscript"><code>func calculate_damage(attacker, defender) -> float:
@@ -480,7 +483,7 @@
             </div>
             <div class="code-note">
               <b>Пояснение для жюри</b>
-              <p>Этот фрагмент демонстрирует систему боевого баланса «камень-ножницы-бумага», вынесенную в отдельный JSON-конфиг, что позволяет настраивать характеристики 18 типов войск без изменения кода. В игре реализованы 4 класса брони с компромиссом между защитой и скоростью: тяжёлая броня (heavy) поглощает до 45% урона в ближнем бою и 55% от стрел, но замедляет отряд на 30% (speed_mult: 0.70) и не спасает от катапульт и требушетов (siege_ignores_armor: true). Функция calculate_damage() объединяет класс брони, тип атаки, модификаторы строя и специальные коэффициенты контр-юнитов (например, копейщики получают бонус ×2.5 против конницы, а арбалетчики пробивают 50% брони).</p>
+              <p>Этот фрагмент демонстрирует систему боевого баланса «камень-ножницы-бумага», вынесенную в отдельный JSON-конфиг, что позволяет настраивать характеристики 8 типов юнитов без изменения кода. В игре реализованы 4 класса брони с компромиссом между защитой и скоростью: тяжёлая броня (heavy) поглощает до 45% урона в ближнем бою и 55% от стрел, но замедляет отряд на 30% (speed_mult: 0.70) и не спасает от катапульт и требушетов (siege_ignores_armor: true). Функция calculate_damage() объединяет класс брони, тип атаки, модификаторы строя и специальные коэффициенты контр-юнитов (например, копейщики получают бонус ×2.5 против конницы, а арбалетчики пробивают 50% брони).</p>
             </div>
           </div>
         </details>
@@ -493,12 +496,12 @@
         <details class="code-spoiler">
           <summary class="code-sum">
             <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
-            <span class="cs-title">Код: Конечный автомат генерала ИИ (ai_general.gd)</span>
+            <span class="cs-title">Код: ИИ полководца — смена тактик, построений и реакция на потери</span>
           </summary>
           <div class="code-spoiler-body">
             <div class="code-file">
               <div class="code-file-head">
-                <span class="code-path">товер-дефенс/res/scripts/ai/ai_general.gd<span class="code-meta">строки 45–80 · 36 строк ядра автомата</span></span>
+                <span class="code-path">ИИ полководца: смена тактик, построений и реакция на потери</span>
                 <button class="code-copy" type="button">Копировать</button>
               </div>
               <pre class="code-body" data-lang="gdscript"><code>enum State { SPAWNING, IDLE, AGGRESSIVE, RETREAT, FEIGNED_RETREAT }
@@ -550,12 +553,12 @@ func switch_to_state(new_state: State):
         <details class="code-spoiler">
           <summary class="code-sum">
             <span class="cs-kicker">Смотреть код для жюри <span class="cs-arrow" aria-hidden="true">▾</span></span>
-            <span class="cs-title">Код: Процедурная генерация мира по seed (world_map.gd)</span>
+            <span class="cs-title">Код: процедурная генерация карты, реки, дорог и проверка проходимости</span>
           </summary>
           <div class="code-spoiler-body">
             <div class="code-file">
               <div class="code-file-head">
-                <span class="code-path">товер-дефенс/res/scripts/world_map.gd<span class="code-meta">строки 200–230 · 31 строка генерации</span></span>
+                <span class="code-path">Процедурная генерация карты, реки, дорог и проверка проходимости</span>
                 <button class="code-copy" type="button">Копировать</button>
               </div>
               <pre class="code-body" data-lang="gdscript"><code>func generate_map(seed_value: int) -> Dictionary:
@@ -721,59 +724,14 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
   <div class="container">
     <div class="section-head reveal">
       <div class="section-title"><span class="num">11</span><h2>Комикс</h2></div>
-      <p class="section-sub">Восемь кадров из жизни княжьего замка — скоро здесь появятся страницы комикса.</p>
+      <p class="section-sub">Комикс из жизни княжьего замка.</p>
     </div>
-    <!-- СЛОТЫ: положите файлы в assets/img/comic/1.png — 8.png, подписи исчезнут сами -->
-    <div class="comic-grid">
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/1.png" alt="Комикс, кадр 1" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 1 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/2.png" alt="Комикс, кадр 2" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 2 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/3.png" alt="Комикс, кадр 3" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 3 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/4.png" alt="Комикс, кадр 4" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 4 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/5.png" alt="Комикс, кадр 5" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 5 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/6.png" alt="Комикс, кадр 6" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 6 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/7.png" alt="Комикс, кадр 7" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 7 — скоро</figcaption>
-      </figure>
-      <figure class="comic-slot reveal">
-        <img src="assets/img/comic/8.png" alt="Комикс, кадр 8" loading="lazy"
-             onerror="this.hidden=true;this.closest('.comic-slot').classList.add('is-error')"
-             onload="this.closest('.comic-slot').classList.add('is-loaded')">
-        <figcaption class="comic-stub">Кадр 8 — скоро</figcaption>
-      </figure>
-    </div>
+    <figure class="comic-sheet reveal">
+      <img src="assets/img/comic/full.png" alt="Комикс из жизни княжьего замка — все 8 кадров" loading="lazy"
+           onerror="this.hidden=true;this.closest('.comic-sheet').classList.add('is-error')"
+           onload="this.closest('.comic-sheet').classList.add('is-loaded')">
+      <figcaption class="comic-stub">Комикс скоро появится</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -809,7 +767,7 @@ func generate_river(rng: RandomNumberGenerator, terrain: Dictionary, w: int, h: 
             <div class="sprite-cell"><img src="assets/img/characters/u_cart.png" alt="" loading="lazy"><span>ОБОЗ</span></div>
           </div>
         </div>
-        <figcaption>Спрайты юнитов v2 — защитники Киева</figcaption>
+        <figcaption>Спрайты юнитов</figcaption>
       </figure>
       <figure class="art-card reveal">
         <div class="art-media is-zoom">
@@ -1015,12 +973,12 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 onScroll();
 
-/* ================= Лайтбокс артефактов ================= */
+/* ================= Лайтбокс артефактов и комикса ================= */
 (function(){
   const grid = document.querySelector('.art-grid');
-  if (!grid) return;
-  const cards = [...grid.querySelectorAll('.art-card')];
-  if (!cards.length) return;
+  const cards = grid ? [...grid.querySelectorAll('.art-card')] : [];
+  const comicSlots = [...document.querySelectorAll('.comic-slot, .comic-sheet')];
+  if (!cards.length && !comicSlots.length) return;
 
   const sources = cards.map(card => {
     const cap = card.querySelector('figcaption');
@@ -1032,8 +990,8 @@ onScroll();
     };
   });
 
-  // Кадры комикса попадают в ту же галерею, но только когда картинка реально загрузилась.
-  document.querySelectorAll('.comic-slot').forEach((slot, i) => {
+  // Кадры комикса попадают в ту же галерею.
+  comicSlots.forEach((slot, i) => {
     const img = slot.querySelector('img');
     if (!img) return;
     const src = {
@@ -1098,7 +1056,13 @@ onScroll();
     index = (i + slides.length) % slides.length;
     const s = slides[index];
     media.replaceChildren();
-    if (s.img) {
+    // Для карточки со спрайтами показываем весь собранный лист целиком (как на превью),
+    // а не одиночный спрайт, чтобы были видны все 8 юнитов.
+    if (s.board) {
+      const board = s.board.cloneNode(true);
+      board.className = 'sprite-board lb-board';
+      media.appendChild(board);
+    } else if (s.img) {
       const im = document.createElement('img');
       const full = s.img.dataset.full;
       const small = s.img.dataset.small;
@@ -1110,10 +1074,6 @@ onScroll();
       im.decoding = 'async';
       im.draggable = false;
       media.appendChild(im);
-    } else if (s.board) {
-      const board = s.board.cloneNode(true);
-      board.className = 'sprite-board lb-board';
-      media.appendChild(board);
     }
     titleEl.textContent = s.title;
     countEl.textContent = pad(index + 1) + ' / ' + pad(slides.length);
@@ -1142,7 +1102,8 @@ onScroll();
     closeBtn.focus({ preventScroll: true });
   }
   function openSource(src){
-    slides = availableSlides();
+    // Комикс листается отдельно (8 кадров), артефакты — отдельно.
+    slides = availableSlides().filter(s => s.kind === src.kind);
     const i = slides.indexOf(src);
     if (i < 0) return;
     open(i);
